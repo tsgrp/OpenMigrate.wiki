@@ -1,4 +1,5 @@
-OpenMigrate is generally run standalone, but can also be embedded as an Alfresco subsystem. The main differences are:
+OpenMigrate is generally run standalone, but can also be embedded as an Alfresco subsystem. Depending on the scenario, embedding
+OM as an Alfresco subsystem may have performance benefits, although it is more difficult to develop and debug. The main differences are:
 
 **Standalone OpenMigrate**
 - Runs on separate JVM
