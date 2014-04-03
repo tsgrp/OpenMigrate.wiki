@@ -1,0 +1,1 @@
+OpenMigrate is generally run standable, but can also be embedded as an Alfresco subsystem. The main differences are:
