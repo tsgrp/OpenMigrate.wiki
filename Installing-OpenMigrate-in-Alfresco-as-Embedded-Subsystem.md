@@ -6,8 +6,10 @@ OM as an Alfresco subsystem may have performance benefits, although it is more d
 - Two connection options
 	- Remote Alfresco API
 	- Bulk File System Import Tool
+- Must be scheduled manually through a cron job or equivalent
  
 **Embedded OpenMigrate**
 - Installable via AMP
 - Runs within Alfresco JVM as an Alfresco subsystem 
 - Connects to Alfresco using embedded Alfresco API
+- Can be scheduled using Alfresco's Quartz Scheduler to run at specified intervals.
