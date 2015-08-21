@@ -5,6 +5,8 @@ Welcome to the OpenMigrate wiki! To view demos and download the OpenMigrate sour
 
 [[Installing OpenMigrate]]
 
+[[Building OpenMigrate]]
+
 [[Configuring OpenMigrate]]
 
 [[Executing a Migration]]
