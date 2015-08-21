@@ -1,6 +1,6 @@
 TODO: add more high level info here
 
-Installing MySQL and Setting up Database
+**Installing MySQL and Setting up Database**
 
 1. Download MySQL Client Installer. (http://dev.mysql.com/downloads/mysql/ MySQL Community Server 5.6.26 (GA) Release).
 
@@ -8,25 +8,36 @@ Installing MySQL and Setting up Database
     
     1. Make sure to note the password you select.
 
-Database and Table Setup
-Navigate to: C:\Program Files\MySQL\MySQL Server 5.6\bin
-To create the database execute the following lines:
-mysql -u root –p
-CREATE DATABASE <databaseName>;
-exit
-To create the todo table execute the following command:
-mysql.exe -h localhost -u root -p <databaseName> < {pathToCreateQueueScript}
-Where {pathToCreateQueueScript} is the path to the create_queue_table.sql script on the local machine.
-NOTE: for all the above replace <databaseName> with the desired name for the database.
+**Database and Table Setup**
 
-For Table Set up using the SQuirrel SQL Client See APPENDIX A.
+1. Navigate to: C:\Program Files\MySQL\MySQL Server 5.6\bin
 
-OpenMigrate Setup
-Extract OpenMigrate.zip to C:\OpenMigrate 
-This will be your OM_HOME
-(subject to change)
-Open OM_HOME/config/ctx-placeholder-{env}.properties and update the following lines with the correct values:
-source.opencontent.ocEndpoint=http://localhost:8080/OpenContent/rest
+1. To create the database execute the following lines:
+
+    1. mysql -u root –p
+
+    1. CREATE DATABASE <databaseName>;
+
+    1. exit
+
+1. To create the todo table execute the following command:
+
+    1. mysql.exe -h localhost -u root -p <databaseName> < {pathToCreateQueueScript} (where {pathToCreateQueueScript} is the path to the create_queue_table.sql script on the local machine.)
+
+1. NOTE: for all the above replace <databaseName> with the desired name for the database.
+
+**For Table Set up using the SQuirrel SQL Client See APPENDIX A.**
+
+**OpenMigrate Setup**
+
+1. Extract OpenMigrate.zip to C:\OpenMigrate 
+
+    1. This will be your OM_HOME
+
+    1. (subject to change)
+
+1. Open OM_HOME/config/ctx-placeholder-{env}.properties and update the following lines with the correct values:
+```source.opencontent.ocEndpoint=http://localhost:8080/OpenContent/rest
 source.opencontent..username
 source.docbase.password
 sql.driverClassName=com.mysql.jdbc.Driver
@@ -35,20 +46,29 @@ sql.username
 sql.password
 solrURL 
 solr.base.path
+```
 
-Initial Run 
+**Initial Run** 
 The initial run for a puma is only run once. 
-Navigate to the OM_HOME\code\projects\clients\projects\<clientProject>\config
-Open the file app-ctx.xml.
-Locate the QueuePopulator bean and set the property deltaRun to have a value of “false”
-Navigate to OM_HOME\code\projects\clients\projects\<clientProject>
-Execute the following line in a command prompt: om.bat {env}
 
-Delta Runs
+1. Navigate to the OM_HOME\code\projects\clients\projects\<clientProject>\config
+
+1. Open the file app-ctx.xml.
+
+1. Locate the QueuePopulator bean and set the property deltaRun to have a value of “false”
+
+1. Navigate to OM_HOME\code\projects\clients\projects\<clientProject>
+1. Execute the following line in a command prompt: 
+    ```om.bat {env}
+
+**Delta Runs**
 Delta runs are run after the initial run. Delta runs use the puma table when populating the queue to make sure that it only migrates over documents that have been added/modified since the last migration.
-Navigate the the app-ctx.xml file, locate the QueuePopulator bean and change the property of deltaRun to have a value of “true”
-Navigate to OM_HOME\code\projects\clients\projects\<clientProject>
-Execute the following line in a command prompt: om.bat {env}
+
+1. Navigate the the app-ctx.xml file, locate the QueuePopulator bean and change the property of deltaRun to have a value of “true”
+
+1. Navigate to OM_HOME\code\projects\clients\projects\<clientProject>
+
+1. Execute the following line in a command prompt: om.bat {env}
 
 
 
