@@ -13,5 +13,7 @@ Welcome to the OpenMigrate wiki! To view demos and download the OpenMigrate sour
 
 [[Executing OpenMigrate Samples]]
 
+[[Configuring and Running an OpenMigrate PUMA]]
+
 # Developer Resources
 [[Installing OpenMigrate in Alfresco as Embedded Subsystem]]
