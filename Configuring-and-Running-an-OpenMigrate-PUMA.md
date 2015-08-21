@@ -26,8 +26,6 @@ TODO: add more high level info here
 
 1. NOTE: for all the above replace <databaseName> with the desired name for the database.
 
-**For Table Set up using the SQuirrel SQL Client See APPENDIX A.**
-
 **OpenMigrate Setup**
 
 1. Extract OpenMigrate.zip to C:\OpenMigrate 
@@ -72,7 +70,7 @@ Delta runs are run after the initial run. Delta runs use the puma table when pop
 
 
 
-APPENDIX
+**APPENDIX A (Using SquirrelSQL)**
 Setting up Puma Table with the SQuirrel SQL Client
 Download SQuirrel SQL Client (http://squirrel-sql.sourceforge.net/#installation version 3.6)
 Follow installation instructions to setup the client.
