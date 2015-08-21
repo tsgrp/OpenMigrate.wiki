@@ -2,7 +2,9 @@ TODO: add more high level info here
 
 Installing MySQL and Setting up Database
 1. Download MySQL Client Installer. (http://dev.mysql.com/downloads/mysql/ MySQL Community Server 5.6.26 (GA) Release).
+
 1. Run the Installer.
+    
     1. Make sure to note the password you select.
 
 Database and Table Setup
