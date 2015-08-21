@@ -1,4 +1,9 @@
-Pull down OpenMigrate and ensure you get the full depth so that it looks like the following:
+**Requirements:**
+
+1. Ant (version 1.8.2 or above)
+1. Java (version 1.5 or above)
+
+**Folder Structure**
 
 ```
 /                           # Root folder, everything stored here
@@ -13,4 +18,19 @@ Pull down OpenMigrate and ensure you get the full depth so that it looks like th
 ├──────────sampes               # good starting points for getting started with OM
 ```
 
-1. Open a command prompt to the 'code' directory of OM (Ex: http://svn.tsgrp.com/repos/OpenMigrate/trunk/code
+
+
+**Building**
+1. Pull down OpenMigrate from SVN
+
+1. Open a command prompt to the '/code' directory of OM
+
+1. run 
+```ant buildCore distCore```
+
+1. Note that this will only build the "core" OpenMigrate modules, you will need to build and dist each of the additional modules of OM that you are using
+
+1. This will build a 'DIST' folder that will heretofore be known as "OM_HOME"
+
+
+**Running a Migration**
