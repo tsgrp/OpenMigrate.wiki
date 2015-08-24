@@ -1,4 +1,6 @@
-TODO: add more high level info here
+**High Level Description of OpenMigrate PUMA**
+
+An OpenMigrate PUMA is an instance of OpenMigrate that runs based on a scheduled job (can be every 5 minutes, every day, etc.). Each time the job is run it executes a migration. There are two different types of runs, the initail run and delta runs. The initail run is only run once and will migrate all documents that fit the query criteria. On the initial run each document that is migrated over is put into a table in a SQL database. A Delta run is run on based on the frequencey of the job. During a delta run OpenMigrate will only migrate documents that fit the query criteria and that have a modifed date that is later than the latest modified date in the SQL table (this prevents migrating the same document every time the job runs).
 
 **Installing MySQL and Setting up Database**
 
