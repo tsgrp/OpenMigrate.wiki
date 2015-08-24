@@ -24,7 +24,7 @@ An OpenMigrate PUMA is an instance of OpenMigrate that runs based on a scheduled
 
 1. To create the todo table execute the following command:
 
-    1. mysql.exe -h localhost -u root -p <databaseName> < {pathToCreateQueueScript} (where {pathToCreateQueueScript} is the path to the create_queue_table.sql script on the local machine.)
+    1. mysql.exe -h localhost -u root -p <databaseName> < {pathToCreateQueueScript} (where {pathToCreateQueueScript} is the path to the create_queue_table.sql script on the local machine. Usually located in the project folder of the project being used.)
 
 1. NOTE: for all the above replace <databaseName> with the desired name for the database.
 
