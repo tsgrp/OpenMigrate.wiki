@@ -23,12 +23,19 @@
 **Building**
 1. Pull down OpenMigrate from SVN
 
-1. Open a command prompt to the '/code' directory of OM
+1. Naviagate the the /build-files directory.
+
+1. Create a setenv-{computername}.bat and set the following variables:
+  * JAVA_HOME - path to java jdk
+  * ANT_HOME - path to appache-ant
+  * OM_HOME - path to the /code folder for OpenMigrate
+
+1. Open a command prompt to the '/code' directory of OpenMigrate
 
 1. run 
 ```ant buildCore distCore```
 
-1. Note that this will only build the "core" OpenMigrate modules, you will need to build and dist each of the additional modules of OM that you are using
+1. Note that this will only build the "core" OpenMigrate modules, you will need to build and dist each of the additional modules of OM that you are using (eg. distDctm, distOpenContent, etc)
 
 1. This will build a 'DIST' folder that will heretofore be known as "OM_HOME"
 
