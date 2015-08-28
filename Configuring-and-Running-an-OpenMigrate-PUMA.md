@@ -59,7 +59,7 @@ The initial run for a puma is only run once.
 
 1. Navigate to OM_HOME\code\projects\clients\projects\<clientProject>
 1. Execute the following line in a command prompt: 
-    ```om.bat {env}
+    ```om.bat {env} ```
 
 **Delta Runs**
 Delta runs are run after the initial run. Delta runs use the puma table when populating the queue to make sure that it only migrates over documents that have been added/modified since the last migration.
@@ -68,7 +68,7 @@ Delta runs are run after the initial run. Delta runs use the puma table when pop
 
 1. Navigate to OM_HOME\code\projects\clients\projects\<clientProject>
 
-1. Execute the following line in a command prompt: om.bat {env}
+1. Execute the following line in a command prompt: ```om.bat {env}```
 
 
 
