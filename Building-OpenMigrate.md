@@ -21,6 +21,7 @@
 
 
 **Building**
+
 1. Pull down OpenMigrate from SVN
 
 1. Naviagate the the /build-files directory.
