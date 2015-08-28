@@ -71,7 +71,7 @@ Delta runs are run after the initial run. Delta runs use the puma table when pop
 1. Execute the following line in a command prompt: om.bat {env}
 
 
-
+
 **APPENDIX A (Using SquirrelSQL)**
 Setting up Puma Table with the SQuirrel SQL Client
 Download SQuirrel SQL Client (http://squirrel-sql.sourceforge.net/#installation version 3.6)
