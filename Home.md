@@ -19,3 +19,4 @@ Welcome to the OpenMigrate wiki! To view demos and download the OpenMigrate sour
 
 # Developer Resources
 [[Installing OpenMigrate in Alfresco as Embedded Subsystem]]
+[[Configuring Your IDE to Run/Debug OpenMigrate]]
