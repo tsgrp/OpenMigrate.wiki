@@ -2,6 +2,20 @@
 
 An OpenMigrate PUMA is an instance of OpenMigrate that runs based on a scheduled job (can be every 5 minutes, every day, etc.). Each time the job is run it executes a migration. There are two different types of runs, the initail run and delta runs. The initail run is only run once and will migrate all documents that fit the query criteria. On the initial run each document that is migrated over is put into a table in a SQL database. A Delta run is run on based on the frequencey of the job. During a delta run OpenMigrate will only migrate documents that fit the query criteria and that have a modifed date that is later than the latest modified date in the SQL table (this prevents migrating the same document every time the job runs).
 
+**Configuring your Solr Instance**
+
+1. Solr can be deployed OOB using the Solr binaries downloaded from http://lucene.apache.org/solr/
+
+1. Once you extract the zip we have to make one change to the schemaless schema to allow for case insensitive searches.
+
+1. Open solr-5.x.x/example/schemaless/solr/gettingstarted/conf/managed-schema. Change the following two lines (~ line #133). We are changing the type of field from "string" and "strings" to "lowercase" and making the *_ss multivalued.
+```
+    <dynamicField name="*_s"  type="lowercase"  indexed="true"  stored="true" />
+    <dynamicField name="*_ss" type="lowercase"  indexed="true"  stored="true" multiValued="true"/>
+```
+
+1. Open a command prompt to /solr-5.x.x/bin and run solr -e schemaless
+
 **Installing MySQL and Setting up Database**
 
 1. Download MySQL Client Installer. (http://dev.mysql.com/downloads/mysql/ MySQL Community Server 5.6.26 (GA) Release).
@@ -69,6 +83,7 @@ Delta runs are run after the initial run. Delta runs use the puma table when pop
 1. Navigate to OM_HOME\code\projects\clients\projects\<clientProject>
 
 1. Execute the following line in a command prompt: ```om.bat {env}```
+
 
 
 
