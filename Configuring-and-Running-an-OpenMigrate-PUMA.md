@@ -8,9 +8,9 @@ An OpenMigrate PUMA is an instance of OpenMigrate that runs based on a scheduled
 
 1. Once you extract the zip we have to make one change to the schemaless schema to allow for case insensitive searches.
 
-1. Open a command prompt to /solr-5.x.x/bin and run solr -e schemaless (this creates the schemaless folder)
+1. Open a command prompt to /solr-5.x.x/bin and run ```solr -e schemaless``` (this creates the schemaless folder)
 
-1. Run solr stop -all to stop the instance after it has fully started
+1. Run ```solr stop -all``` to stop the instance after it has fully started
 
 1. Open solr-5.x.x/example/schemaless/solr/gettingstarted/conf/managed-schema. Change the following two lines (~ line #133). We are changing the type of field from "string" and "strings" to "lowercase" and making the *_ss multivalued.
 ```
@@ -18,7 +18,7 @@ An OpenMigrate PUMA is an instance of OpenMigrate that runs based on a scheduled
     <dynamicField name="*_ss" type="lowercase"  indexed="true"  stored="true" multiValued="true"/>
 ```
 
-1. Open a command prompt to /solr-5.x.x/bin and run solr -e schemaless
+1. Open a command prompt to /solr-5.x.x/bin and run ```solr -e schemaless```
 
 **Installing MySQL and Setting up Database**
 
