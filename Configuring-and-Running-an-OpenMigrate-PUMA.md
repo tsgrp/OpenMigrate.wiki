@@ -22,7 +22,7 @@ An OpenMigrate PUMA is an instance of OpenMigrate that runs based on a scheduled
 
 **Installing MySQL and Setting up Database**
 
-1. Download MySQL Client Installer. (http://dev.mysql.com/downloads/mysql/ MySQL Community Server 5.6.26 (GA) Release).
+1. Download MySQL Client Installer. (http://dev.mysql.com/downloads/mysql/ MySQL Community Server 5.x.x (GA) Release).
 
 1. Run the Installer.
     
