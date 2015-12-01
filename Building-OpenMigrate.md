@@ -34,7 +34,7 @@
 1. Open a command prompt to the '/code' directory of OpenMigrate
 
 1. run 
-```ant buildCore distCore```
+```ant distCore```
 
 1. Note that this will only build the "core" OpenMigrate modules. You will need to build and dist each of the additional modules of OM that you are using (eg. distDctm for a Documentum project, distPuma and distSolr for a Solr Portal, etc)
 
