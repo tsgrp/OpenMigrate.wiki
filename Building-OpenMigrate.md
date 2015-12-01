@@ -36,9 +36,6 @@
 1. run 
 ```ant buildCore distCore```
 
-1. Note that this will only build the "core" OpenMigrate modules, you will need to build and dist each of the additional modules of OM that you are using (eg. distDctm, distOpenContent, etc)
+1. Note that this will only build the "core" OpenMigrate modules. You will need to build and dist each of the additional modules of OM that you are using (eg. distDctm for a Documentum project, distPuma and distSolr for a Solr Portal, etc)
 
 1. This will build a 'DIST' folder that will heretofore be known as "OM_HOME"
-
-
-**Running a Migration**
