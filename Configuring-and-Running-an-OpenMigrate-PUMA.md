@@ -1,24 +1,29 @@
 **High Level Description of OpenMigrate PUMA**
 
-An OpenMigrate PUMA is an instance of OpenMigrate that runs based on a scheduled job (can be every 5 minutes, every day, etc.). Each time the job is run it executes a migration. There are two different types of runs, the initail run and delta runs. The initail run is only run once and will migrate all documents that fit the query criteria. On the initial run each document that is migrated over is put into a table in a SQL database. A Delta run is run on based on the frequencey of the job. During a delta run OpenMigrate will only migrate documents that fit the query criteria and that have a modifed date that is later than the latest modified date in the SQL table (this prevents migrating the same document every time the job runs).
+An OpenMigrate PUMA is an instance of OpenMigrate that runs based on a scheduled job (can be every 5 minutes, every day, etc.). Each time the job is run it executes a migration. There are two different types of runs, the initail run and delta runs. The initial run is only run once and will migrate all documents that fit the query criteria. On the initial run each document that is migrated over is put into a table in a SQL database. A Delta run is run on based on the frequencey of the job. During a delta run OpenMigrate will only migrate documents that fit the query criteria and that have a modifed date that is later than the latest modified date in the SQL table (this prevents migrating the same document every time the job runs).
 
 **Configuring your Solr Instance**
 
 1. Solr can be deployed OOB using the Solr binaries downloaded from http://lucene.apache.org/solr/
 
-1. Once you extract the zip we have to make one change to the schemaless schema to allow for case insensitive searches.
+1. Extract the zip somewhere on your machine (Ex: C:\Apache\solr-5.3.1)
 
-1. Open a command prompt to /solr-5.x.x/bin and run ```solr -e schemaless``` (this creates the schemaless folder)
+1. Copy the 'portal' config from http://svn.tsgrp.com/repos/hpi/trunk/demo-setup/solr/solr-core/portal.zip and extract it to your SOLR_HOME (by default will be wherever you extracted your zip + \server\solr\.
 
-1. Run ```solr stop -all``` to stop the instance after it has fully started
-
-1. Open solr-5.x.x/example/schemaless/solr/gettingstarted/conf/managed-schema. Change the following two lines (~ line #133). We are changing the type of field from "string" and "strings" to "lowercase" and making the *_ss multivalued.
+1. You should now have a directory structure that looks like this:
 ```
-    <dynamicField name="*_s"  type="lowercase"  indexed="true"  stored="true" />
-    <dynamicField name="*_ss" type="lowercase"  indexed="true"  stored="true" multiValued="true"/>
+/                           # Root folder where solr was extracted Ex C:\Apache\solr-5.3.1
+├── bin                     # location of all of the startup scripts should be run from
+... other folders
+├── server                  #    
+├──── solr                  # This is SOLR_HOME by default
+├────── portal              # This is the core that we extracted from TSG's svn
+├──────── conf              # Folder contains the core's configurations that define the schema, etc.
+├──────── core.properties   # portal core definition
 ```
+1. Open a command prompt to /solr-5.x.x/bin and run ```solr start```. This will start solr server on port 8983.
 
-1. Open a command prompt to /solr-5.x.x/bin and run ```solr -e schemaless```
+1. Run ```solr stop -all``` if you need to stop the instance for any reason.
 
 **Installing MySQL and Setting up Database**
 
