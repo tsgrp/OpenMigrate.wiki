@@ -62,12 +62,14 @@ An OpenMigrate PUMA is an instance of OpenMigrate that runs based on a scheduled
 1. Open OM_HOME/config/ctx-placeholder-{env}.properties and update the following lines with the correct values:
 ```source.opencontent.ocEndpoint=http://localhost:8080/OpenContent/rest
 source.opencontent..username
+source.docbase.name
+source.docbase.user
 source.docbase.password
 sql.driverClassName=com.mysql.jdbc.Driver
 sql.url
 sql.username
 sql.password
-solrURL 
+solrURL #{solr-home-directory}/solr/portal
 solr.base.path
 ```
 
