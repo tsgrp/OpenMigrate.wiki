@@ -8,7 +8,7 @@ An OpenMigrate PUMA is an instance of OpenMigrate that runs based on a scheduled
 
 1. Extract the zip somewhere on your machine (Ex: C:\Apache\solr-5.3.1)
 
-1. Copy the 'portal' config from http://svn.tsgrp.com/repos/hpi/trunk/demo-setup/solr/solr-core/portal.zip and extract it to your SOLR_HOME (by default will be wherever you extracted your zip + \server\solr\.
+1. Copy the 'portal' config folder from http://svn.tsgrp.com/repos/hpi/trunk/demo-setup/solr/solr-core and paste it to your SOLR_HOME (by default will be wherever you extracted your zip + \server\solr\.
 
 1. You should now have a directory structure that looks like this:
 ```
