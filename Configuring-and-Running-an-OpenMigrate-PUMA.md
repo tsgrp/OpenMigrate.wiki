@@ -67,7 +67,7 @@ sql.driverClassName=com.mysql.jdbc.Driver
 sql.url
 sql.username
 sql.password
-solrURL #{solr-home-directory}/solr/portal
+solrURL         #{solr-home-directory}/solr/portal
 solr.base.path
 ```
 
