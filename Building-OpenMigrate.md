@@ -31,10 +31,11 @@
   * ANT_HOME - path to appache-ant
   * OM_HOME - path to the /code folder for OpenMigrate
 
-1. Open a command prompt to the '/code' directory of OpenMigrate
+1. Open a command prompt to the '/code' directory of OpenMigrate.
 
-1. run 
-```ant distCore```
+1. Run `setenv.cmd` to set your computer specific environment variables.
+
+1. Run `ant distCore`.
 
 1. Note that this will only build the "core" OpenMigrate modules. You will need to build and dist each of the additional modules of OM that you are using (eg. distDctm for a Documentum project, distPuma and distSolr for a Solr Portal, etc)
 
