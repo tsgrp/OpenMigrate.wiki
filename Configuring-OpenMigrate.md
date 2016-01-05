@@ -1,1 +1,77 @@
-TODO: Explain.
+#High Level Description of Migration Pipeline
+OpenMigrate is a highly configurable product, as it can transfer items from various sources to as many targets. The following overview will help understand the process and provide a backbone for configuration.
+
+All migrations transfer data from the source to the target through this process: 
+
+1. The **Queue Populator** makes nodes of all items located in the **Source**, placing them into the **Queue**.
+
+1. The **Queue** returns each node and passes it through the **Mapping** layer.
+
+1. The **Mapping** layer transforms the metadata of the item passed to be compatible with the **Target**. Herein lies the bulk of the configuration.
+
+1. The **Target** layer receives and processes the mapped items.
+
+##Source
+Refer to the appropriate page below for documentation on each specific source.
+
+##Mapping
+Mapping configurations are handled by two files: `core-map-ctx.xml` and `config-details.xml`. Mapping configurations are all applied in order to each node unless they are bound by criteria that the node does not meet, in which case the specific mapping will be skipped for that node. Be mindful that this behavior may cause mappings to override each other.
+
+###Mapping Configuration
+In the `core-map-ctx.xml` file verify there are at least two beans "MappingProcessorContainer", "ApplyMappingProcessor" and "MappingModel". The first contains all the mapping layers of this migration, the second is the engine that applies the mapping and the third describes the model used during the mapping.
+
+Verify the "MappingProcessorContainer" has the following structure:
+```groovy
+    <bean id="MappingProcessorContainer" class="com.tsgrp.migration.mapping.MappingProcessorContainer" scope="prototype">
+        <property name="mappingProcessors">
+            <list>
+                <ref bean="ApplyMappingProcessorOne" />
+                <ref bean="ApplyMappingProcessorTwo" />
+                ...
+            </list>
+        </property>
+    </bean>
+```
+
+Verify each of the "ApplyMappingProcessor" beans has the following structure:
+```groovy
+    <bean id="ApplyMappingProcessorOne" class="com.tsgrp.migration.mapping.proc.ApplyMappingProcessor" scope="singleton">
+        <property name="mappingModel" ref="MappingModelOne" />
+    </bean>
+```
+
+Verify each of the "MappingModel" beans has the following structure:
+```groovy
+    <bean id="MappingModelOne" class="com.tsgrp.migration.mapping.MappingModel" scope="singleton">
+        <property name="config">
+            <bean factory-bean="Configuration" factory-method="subset">
+                <constructor-arg value="mapping-model-one" />
+            </bean>
+        </property>
+        <property name="transformerFactory" ref="TransformerFactory" />
+    </bean>
+```
+*Note: The use of the transformer factory is optional as some migrations do not require transformations to their attributes or values. Read the [Transformer Factory Detail]() for more information.*
+
+###Mapping Details
+In the `config-details.xml` file verify that all of the "MappingModel" beans you defined in `core-map-ctx.xml` are defined within the `<config>...</config>` tags.
+
+
+##Target
+Refer to the appropriate page below for documentation on each specific target.
+
+Solr
+In the `app-ctx.xml` file, find the bean "TargetSolrListener" that posts the metadata and content to solr. Under the property "includeAttributesRegEx" add all of the attributes that were mapped during the migration. It should resemble the following:
+```groovy
+<property name="includeAttributesRegEx">
+   <list>
+      <value>objectType_s</value>
+      <value>objectName_s</value>
+      <value>objectId_s</value>
+      ...
+   </list>
+</property>
+```
+
+
+
