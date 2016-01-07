@@ -60,7 +60,10 @@ Verify each of the mapping model beans have the following structure for each of 
 ```groovy
 <mapping-model-one>
    <name>Mapping Model One</name>
-   <mappping-criteria></mapping-criteria>
+   <mappping-criteria>
+      <!-- Model will be applied to all nodes matching the criteria. Can think of criteria as 'if' logic for mapping models.-->
+      <attribute name="nameOfNodeAttribute" value="valueToCheckFor"/>
+   </mapping-criteria>
    <attribute-mappings>
       <attribute-mapping attr-"nameOfTargetAttributeToMap" type="attributeType">
          <value val="@{nameOfSourceAttributeToMap}"/>
