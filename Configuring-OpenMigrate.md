@@ -73,6 +73,5 @@ Verify each of the mapping model beans have the following structure for each of 
 ##Target
 Refer to the appropriate page below for documentation on each specific target.
 
-Configuring a Migration for a Solr Target
-
+* [[Solr Target Configuration]]
 
