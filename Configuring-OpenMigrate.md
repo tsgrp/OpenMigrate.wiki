@@ -56,22 +56,23 @@ Verify each of the "MappingModel" beans has the following structure:
 ###Mapping Details
 In the `config-details.xml` file verify that all of the "MappingModel" beans you defined in `core-map-ctx.xml` are defined within the `<config>...</config>` tags.
 
+Verify each of the mapping model beans have the following structure for each of the target attributes of this migration:
+```groovy
+<mapping-model-one>
+   <name>Mapping Model One</name>
+   <mappping-criteria></mapping-criteria>
+   <attribute-mappings>
+      <attribute-mapping attr-"nameOfTargetAttributeToMap" type="attributeType">
+         <value val="@{nameOfSourceAttributeToMap}"/>
+      </attribute-mapping>
+      ...
+   </attribute-mappings>
+</mapping-model-one>
+```
 
 ##Target
 Refer to the appropriate page below for documentation on each specific target.
 
-Solr
-In the `app-ctx.xml` file, find the bean "TargetSolrListener" that posts the metadata and content to solr. Under the property "includeAttributesRegEx" add all of the attributes that were mapped during the migration. It should resemble the following:
-```groovy
-<property name="includeAttributesRegEx">
-   <list>
-      <value>objectType_s</value>
-      <value>objectName_s</value>
-      <value>objectId_s</value>
-      ...
-   </list>
-</property>
-```
-
+Configuring a Migration for a Solr Target
 
 
