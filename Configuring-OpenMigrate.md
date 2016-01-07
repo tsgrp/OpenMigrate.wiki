@@ -51,7 +51,7 @@ Verify each of the "MappingModel" beans has the following structure:
         <property name="transformerFactory" ref="TransformerFactory" />
     </bean>
 ```
-*Note: The use of the transformer factory is optional as some migrations do not require transformations to their attributes or values. Read the [Transformer Factory Detail]() for more information.*
+*Note: The use of the transformer factory is optional as some migrations do not require transformations to their attributes or values. Read the [[Transformer Factory Detail]] for more information.*
 
 ###Mapping Details
 In the `config-details.xml` file verify that all of the "MappingModel" beans you defined in `core-map-ctx.xml` are defined within the `<config>...</config>` tags.
