@@ -18,7 +18,7 @@ Refer to the appropriate page below for documentation on each specific source.
 Mapping configurations are handled by two files: `core-map-ctx.xml` and `config-details.xml`. Mapping configurations are all applied in order to each node unless they are bound by criteria that the node does not meet, in which case the specific mapping will be skipped for that node. Be mindful that this behavior may cause mappings to override each other.
 
 ###Mapping Configuration
-In the `core-map-ctx.xml` file verify there are at least two beans "MappingProcessorContainer", "ApplyMappingProcessor" and "MappingModel". The first contains all the mapping layers of this migration, the second is the engine that applies the mapping and the third describes the model used during the mapping.
+In the `core-map-ctx.xml` file verify there are at least three beans "MappingProcessorContainer", "ApplyMappingProcessor" and "MappingModel". The first contains all the mapping layers of this migration, the second is the engine that applies the mapping and the third describes the model used during the mapping.
 
 Verify the "MappingProcessorContainer" has the following structure:
 ```groovy
