@@ -59,7 +59,7 @@ Here's an example of attributes using transformers during the mapping of a migra
  * Transformer used to to update the value of the Node attribute $1 to be the substring before the last instance of $2 within the value currently stored for attribute $1.
 
 ####ToLowercaseTransformer
-* ToLowercase Transformer (arguments delimited by "~") allows values to be converted to lowercase values
+* Transformer (arguments delimited by "~") allows values to be converted to lowercase values
 
 ####ToUppercaseTransformer
-* ToUppercase Transformer (arguments delimited by "~") allows values to be converted to UPPERCASE values
+* Transformer (arguments delimited by "~") allows values to be converted to UPPERCASE values
