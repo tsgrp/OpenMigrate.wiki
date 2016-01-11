@@ -41,24 +41,24 @@ Here's an example of attributes using transformers during the mapping of a migra
 * Transformer (arguments delimited by "~") to investigate the value of the Node attribute $1; replace all strings specified by $2 with string specified by $3, in order (see {@link StringUtils#replaceChars(String, String, String)}).  If node has no such attribute, or its value is null, return "".
 
 ####StaticSequenceTransformer
-* Transformer to simply replace its token with a numeric sequence, obtained atomically.
+* Transformer replaces its token with a numeric sequence, obtained atomically.
 
 ####SwitchTransformer
 
 ####SubstringAfterLastTransformer
-* Transformer to investigate the value of the Node attribute $1; if missing, null or blank use $2; otherwise the value of node.get($1).
+* Transformer used to to update the value of the Node attribute $1 to be the substring after the last instance of $2 within the value currently stored for attribute $1. If node has no such substring, or its value is null, return "".
 
 ####SubstringAfterFirstTransformer
-* Transformer to investigate the value of the Node attribute $1; if missing, null or blank use $2; otherwise the value of node.get($1).
+* Transformer used to to update the value of the Node attribute $1 to be the substring after the first instance of $2 within the value currently stored for attribute $1. If node has no such substring, or its value is null, return "".
 
 ####SubstringBeforeFirstTransformer
-* Transformer to investigate the value of the Node attribute $1; if missing, null or blank use $2; otherwise the value of node.get($1).
+* Transformer used to to update the value of the Node attribute $1 to be the substring before the first instance of $2 within the value currently stored for attribute $1. If node has no such substring, or its value is null, return "".
 
 ####SubstringBeforeLastTransformer
- * Transformer used to to update the value of the Node attribute $1 to be the substring before the last instance of $2 within the value currently stored for attribute $1.
+* Transformer used to to update the value of the Node attribute $1 to be the substring before the last instance of $2 within the value currently stored for attribute $1. If node has no such substring, or its value is null, return "".
 
 ####ToLowercaseTransformer
-* Transformer (arguments delimited by "~") allows values to be converted to lowercase values
+* Transformer (arguments delimited by "~") allows values to be converted to lowercase values.
 
 ####ToUppercaseTransformer
-* Transformer (arguments delimited by "~") allows values to be converted to UPPERCASE values
+* Transformer (arguments delimited by "~") allows values to be converted to UPPERCASE values.
