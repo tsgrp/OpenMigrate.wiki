@@ -23,7 +23,6 @@ Here's an example of attributes using transformers during the mapping of a migra
 * Transformer to investigate the value of the Node attribute $1; if missing, null or blank use $2; otherwise the value of node.get($1).
 
 ####MatchAndSwitchTransformer
-* Delimit segments by tildes, and within each segment by semicolons:
 
 ####MultiSourceSwitchTransformer
 
