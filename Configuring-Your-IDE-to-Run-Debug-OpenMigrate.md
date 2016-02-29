@@ -7,6 +7,21 @@ With some leg work, OpenMigrate can be run within your IDE so you can test code 
 3. Deselect "Use default location" and choose {OM_HOME}/code as the location.
 4. Click Finish.
 
+### Setting up a Debug Configuration
+1. Go to Run > Debug Configurations.
+2. Click "Java Application" and press the "New" button.
+3. Give your debug configuration a name.
+4. Project should be the "code" folder, which includes all the modules and projects.
+5. Use "com.tsgrp.migration.CommandLine" as the "Main class".
+6. Check "Include system libraries when searching for a main class."
+7. Navigate to the "Arguments" tab.
+8. In "Program arguments", type: "-config app-ctx.xml"
+9. In "VM arguments", type: "-Denv={COMPUTERNAME}"
+10. For "Working directory", select "Other" and choose your project folder, which contains the om.bat, your setenv file, and the config folder.
+11. Navigate to the "Classpath" tab.
+12. Click "User Entries".
+13. Click "Advanced..." > "Add Folders" and add the project folder and its config subfolder.
+14. Click "Debug" to start debugging!
 
 TODO: copy from wiki or TSG KB
 
