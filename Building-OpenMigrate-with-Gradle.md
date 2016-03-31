@@ -13,9 +13,11 @@ Gradle makes building and packaging all the necessary components one will need f
 
 2) Copy the 'apply from' command and dependencies definition from the example below:
 
-
+![](http://i.imgur.com/wDup2Mc.png)
  
 3) Create a settings.gradle in the root folder of your client's OpenMigrate configs and point the project to your required modules location on the file system (see example below). Be sure to define what modules you are using as well by using the 'include' command (again, see example below - which includes the 'core' and 'alfresco-cmis' modules).
+
+![](http://i.imgur.com/12CnXrA.jpg)
  
 _NOTE: Examples of build.gradle and settings.gradle can be found throughout OpenMigrate. Be sure to refer to those while authoring your own gradle configs to supplement the examples that are provided in this guide._
 
@@ -77,5 +79,7 @@ Define the following parameters in your build-comp:
 Overlays are useful when you are trying to work with your migration in multiple environments. In order to create overlays (which will swap out files in your client's main '/config' folder with whatever is in your overlay), complete the following steps:
 
 1) From the root directory of your client configs, create a build-{COMPUTERNAME}.properties file and specify an overlay like so:
+
+![](http://i.imgur.com/OetxSDX.png)
  
 2) Create an overlay folder containing the files that you'd like to overlay in the root directory of your client's configs (folder must be named 'overlay').
