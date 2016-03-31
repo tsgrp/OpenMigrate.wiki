@@ -35,7 +35,7 @@ Once OpenMigrate is ready to be deployed, one can use gradle to package OM_HOME 
 
 In order to package OpenMigrate run the following command:
 
-gradle clean packageOM
+    gradle clean packageOM
 
 Upon successful completion of the build, a build/OpenMigrate folder will be created within the client configuration folder. The OpenMigrate folder should contain a DIST folder (OM_HOME) and your client configs. This is everything you will need to run a migration, so once built, it can easily be zipped up and deployed to wherever your heart (or Project Manager) desires.
 
