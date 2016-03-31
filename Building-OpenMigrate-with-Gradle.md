@@ -15,7 +15,7 @@ Gradle makes building and packaging all the necessary components one will need f
  
 3) Create a settings.gradle in the root folder of your client's OpenMigrate configs and point the project to your required modules location on the file system (see example below). Be sure to define what modules you are using as well by using the 'include' command (again, see example below - which includes the 'core' and 'alfresco-cmis' modules).
  
-NOTE: Examples of build.gradle and settings.gradle can be found throughout OpenMigrate. Be sure to refer to those while authoring your own gradle configs to supplement the examples that are provided in this guide.
+_NOTE: Examples of build.gradle and settings.gradle can be found throughout OpenMigrate. Be sure to refer to those while authoring your own gradle configs to supplement the examples that are provided in this guide._
 
 ## Building OpenMigrate Home:
 
@@ -23,7 +23,7 @@ OpenMigrate home (often referred to as OM_HOME) is a directory comprised of comp
 
 In order to build OM_HOME, open a command prompt from the root folder of your client's OpenMigrate configs and execute the following command:
 
-gradle clean buildOM
+    gradle clean buildOM
 
 Upon successful completion of the build, a 'build/OpenMigrate/DIST' folder will be created within the client configuration folder. 
 
