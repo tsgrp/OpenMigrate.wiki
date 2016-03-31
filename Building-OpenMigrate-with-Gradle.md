@@ -7,8 +7,9 @@ Gradle makes building and packaging all the necessary components one will need f
 ## **Setup:**
 
 1) Create a build.gradle in the root folder of your client's OpenMigrate configs and define the following properties:
-•	project.ext.masterBuildPath - this should point to your root build.gradle script (located in the {OM_ROOT}/build-files/gradle directory).
-•	project.ext.requiredModules - these are all the modules you will need for your migration to run (modules are located in {OM_ROOT}/code/modules). Whatever is referenced in your configuration should be included here.
+* project.ext.masterBuildPath - this should point to your root build.gradle script (located in the {OM_ROOT}/build-files/gradle directory).
+* project.ext.requiredModules - these are all the modules you will need for your migration to run (modules are located in {OM_ROOT}/code/modules). Whatever is referenced in your configuration should be included here.
+
 2) Copy the 'apply from' command and dependencies definition from the example below:
  
 3) Create a settings.gradle in the root folder of your client's OpenMigrate configs and point the project to your required modules location on the file system (see example below). Be sure to define what modules you are using as well by using the 'include' command (again, see example below - which includes the 'core' and 'alfresco-cmis' modules).
