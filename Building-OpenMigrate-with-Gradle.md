@@ -42,7 +42,7 @@ Upon successful completion of the build, a build/OpenMigrate folder will be crea
 
 For projects that use any of the following modules as a required dependency, be sure to follow the corresponding build instructions in order to ensure a proper build:
 
-### Alfresco Embedded (':om_alf_emb')
+**Alfresco Embedded (':om_alf_emb'):**
 
 Define the following parameters in your build-comp:
 
@@ -50,19 +50,20 @@ Define the following parameters in your build-comp:
 * alfrescoHome (installAmp task will install the amp in the alfresco.war located in this directory)
 * alfresco SDK
 
-### Alfresco CMIS (':alfresco-cmis'):
+**Alfresco CMIS (':alfresco-cmis'):**
+
 Define the following parameters in your build-comp:
 
 * alfrescoOpenCMISVersion
 * chemistryOpenCMISVersion
 
-### Alfresco Legacy (':alfresco-legacy'):
+**Alfresco Legacy (':alfresco-legacy'):**
 
 Define the following parameters in your build-comp:
 
 * alfrescoVersion
 
-### Documentum (':dctm'):
+**Documentum (':dctm'):**
 
 Define the following parameters in your build-comp:
 
