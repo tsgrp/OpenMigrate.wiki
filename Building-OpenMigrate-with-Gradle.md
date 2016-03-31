@@ -22,7 +22,7 @@ OpenMigrate home (often referred to as OM_HOME) is a directory comprised of comp
 
 In order to build OM_HOME, open a command prompt from the root folder of your client's OpenMigrate configs and execute the following command:
 
-gradle clean buildOM
+`gradle clean buildOM`
 
 Upon successful completion of the build, a 'build/OpenMigrate/DIST' folder will be created within the client configuration folder. 
 
