@@ -8,6 +8,7 @@ Gradle makes building and packaging all the necessary components one will need f
 
 1) Create a build.gradle in the root folder of your client's OpenMigrate configs and define the following properties:
 * **project.ext.masterBuildPath** - this should point to your root build.gradle script (located in the {OM_ROOT}/build-files/gradle directory).
+
 * **project.ext.requiredModules** - these are all the modules you will need for your migration to run (modules are located in {OM_ROOT}/code/modules). Whatever is referenced in your configuration should be included here.
 
 2) Copy the 'apply from' command and dependencies definition from the example below:
@@ -22,7 +23,7 @@ OpenMigrate home (often referred to as OM_HOME) is a directory comprised of comp
 
 In order to build OM_HOME, open a command prompt from the root folder of your client's OpenMigrate configs and execute the following command:
 
-`gradle clean buildOM`
+gradle clean buildOM
 
 Upon successful completion of the build, a 'build/OpenMigrate/DIST' folder will be created within the client configuration folder. 
 
@@ -75,4 +76,4 @@ Overlays are useful when you are trying to work with your migration in multiple 
 
 1) From the root directory of your client configs, create a build-{COMPUTERNAME}.properties file and specify an overlay like so:
  
-2) Create an overlay folder containing the files that you'd like to overlay in the root directory of your client's configs.
+2) Create an overlay folder containing the files that you'd like to overlay in the root directory of your client's configs (folder must be named 'overlay').
