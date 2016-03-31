@@ -7,8 +7,8 @@ Gradle makes building and packaging all the necessary components one will need f
 ## **Setup:**
 
 1) Create a build.gradle in the root folder of your client's OpenMigrate configs and define the following properties:
-* project.ext.masterBuildPath - this should point to your root build.gradle script (located in the {OM_ROOT}/build-files/gradle directory).
-* project.ext.requiredModules - these are all the modules you will need for your migration to run (modules are located in {OM_ROOT}/code/modules). Whatever is referenced in your configuration should be included here.
+* **project.ext.masterBuildPath** - this should point to your root build.gradle script (located in the {OM_ROOT}/build-files/gradle directory).
+* **project.ext.requiredModules** - these are all the modules you will need for your migration to run (modules are located in {OM_ROOT}/code/modules). Whatever is referenced in your configuration should be included here.
 
 2) Copy the 'apply from' command and dependencies definition from the example below:
  
@@ -16,39 +16,55 @@ Gradle makes building and packaging all the necessary components one will need f
  
 NOTE: Examples of build.gradle and settings.gradle can be found throughout OpenMigrate. Be sure to refer to those while authoring your own gradle configs to supplement the examples that are provided in this guide.
 
-Building OpenMigrate Home:
+## Building OpenMigrate Home:
+
 OpenMigrate home (often referred to as OM_HOME) is a directory comprised of compiled Java code and miscellaneous configs/dependencies contained in individual OpenMigrate modules. The modules that get built in to OM_HOME are the modules that are referenced in the settings.gradle that was created during the project setup (see above).
+
 In order to build OM_HOME, open a command prompt from the root folder of your client's OpenMigrate configs and execute the following command:
+
 gradle clean buildOM
+
 Upon successful completion of the build, a 'build/OpenMigrate/DIST' folder will be created within the client configuration folder. 
+
 Congrats! You are now the proud owner of a brand new OM_HOME!
 
-Packaging OpenMigrate:
+## Packaging OpenMigrate:
+
 Once OpenMigrate is ready to be deployed, one can use gradle to package OM_HOME and the client's configuration folder in to its own directory. 
+
 In order to package OpenMigrate run the following command:
+
 gradle clean packageOM
+
 Upon successful completion of the build, a build/OpenMigrate folder will be created within the client configuration folder. The OpenMigrate folder should contain a DIST folder (OM_HOME) and your client configs. This is everything you will need to run a migration, so once built, it can easily be zipped up and deployed to wherever your heart (or Project Manager) desires.
 
-Environment/Module Specific Build Instructions:
+## Environment/Module Specific Build Instructions:
+
 For projects that use any of the following modules as a required dependency, be sure to follow the corresponding build instructions in order to ensure a proper build:
-Alfresco Embedded (':om_alf_emb')
+
+### Alfresco Embedded (':om_alf_emb')
 	Define the following parameters in your build-comp:
 •	alfrescoVersion
 •	alfrescoHome (installAmp task will install the amp in the alfresco.war located in this directory)
 •	alfresco SDK
-Alfresco CMIS (':alfresco-cmis'):
+
+### Alfresco CMIS (':alfresco-cmis'):
 	Define the following parameters in your build-comp:
 •	alfrescoOpenCMISVersion
 •	chemistryOpenCMISVersion
-Alfresco Legacy (':alfresco-legacy'):
+
+### Alfresco Legacy (':alfresco-legacy'):
 	Define the following parameters in your build-comp:
 •	alfrescoVersion
-Documentum (':dctm'):
+
+### Documentum (':dctm'):
 	Define the following parameters in your build-comp:
 •	dfcVersion
 
-Using An Overlay:
+## Using An Overlay:
+
 Overlays are useful when you are trying to work with your migration in multiple environments. In order to create overlays (which will swap out files in your client's main '/config' folder with whatever is in your overlay), complete the following steps:
+
 1) From the root directory of your client configs, create a build-{COMPUTERNAME}.properties file and specify an overlay like so:
  
 2) Create an overlay folder containing the files that you'd like to overlay in the root directory of your client's configs.
