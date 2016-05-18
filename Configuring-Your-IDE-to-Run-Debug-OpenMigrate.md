@@ -16,7 +16,7 @@ With some leg work, OpenMigrate can be run within your IDE so you can test code 
 6. Check "Include system libraries when searching for a main class."
 7. Navigate to the "Arguments" tab.
 8. In "Program arguments", type: "-config app-ctx.xml"
-9. In "VM arguments", type: "-Denv={COMPUTERNAME}"
+9. In "VM arguments", type: "-Denv={COMPUTERNAME} -Dtenant={COMPUTERNAME}"
 10. For "Working directory", select "Other" and choose your project folder, which contains the om.bat, your setenv file, and the config folder.
 11. Navigate to the "Classpath" tab.
 12. Click "User Entries".
