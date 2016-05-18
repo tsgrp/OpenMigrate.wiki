@@ -21,6 +21,7 @@ With some leg work, OpenMigrate can be run within your IDE so you can test code 
 11. Navigate to the "Classpath" tab.
 12. Click "User Entries".
 13. Click "Advanced..." > "Add Folders" and add the project folder and its config subfolder.
+14. Click "Advanced..." > "Add Folders" and add the core folder/s config subfolder.
 14. Click "Debug" to start debugging!
 
 TODO: copy from wiki or TSG KB
