@@ -15,3 +15,9 @@ Try:
     versionedDocument.setContentStream(versionContent, true);
     node.setTargetId(vId.getId());
 ```
+
+Or...
+If you're using later versions of Alfresco, try disabling the thumbnail server. The thumbnail service tries to asynchronously create a thumbnail and then add it to the document, which can collide with other checkout/checkins that are happening.
+```
+system.thumbnail.generate=false
+```
