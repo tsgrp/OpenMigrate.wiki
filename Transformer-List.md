@@ -1,1 +1,23 @@
-To Do
+**AppendTransformer** - appends values from multiple node attributes
+**DateFormatTransformer** - stringifies a date attribute using a specific date format
+**FolderPathParserTransfomer** - parses the folder path contained in a node attribute and extracts the folder name at a specific level
+**IfNullTransformer** - investigates the value of a node attribute. If the attribute is null, blank, or missing, use a specified static value instead - otherwise use the value of the node attribute
+**IncrementTransformer** - increments the value in a node attribute - assumes that the node attribute value can be parsed as an integer
+**LeftTransfomer** - returns x characters from the left of a node attribute
+**MatchAndSwitchTransformer** - checks the value of a node attribute based on a series of regular expressions - when a match is found, the value assigned to the matching regex is returned
+**NormalizeFileNameTransformer** - investigates the value of a node attribute and replaces all invalid filename characters with a specific character. Invalid filename characters are: /\:*?\"<>|
+**RemoveRepeatingValuesTransformer** - removes values matching a regular expression from a node attribute
+**RemoveTrailingWhitespaceTransformer** - removes whitespace from the end of a node attribute value
+**ReplaceCharsTransformer** - investigates the value of a node attribute and replaces occurrences of one character with another character (see StringUtils.replaceChars(...))
+**ReplaceTransformer** - investigates a node attribute and replaces all occurrences of a string with a different string
+**StaticSequenceTransformer** - returns an incremental numeric value represented as a string
+**SubstringAfterFirstTransformer** - investigates a node attribute and returns a substring after the first occurrence of a particular string 
+**SubstringAfterLastTransformer** - investigates a node attribute and returns a substring after the last occurrence of a particular string
+**SubstringBeforeFirstTransformer** - investigates a node attribute and returns a substring before the first occurrence of a particular string
+**SubstringBeforeLasttTransformer** - investigates a node attribute and returns a substring before the last occurrence of a particular string
+**SwitchTransformer** - checks the value of a node attribute based on a series of strings (not regex) - when a match is found, the value assigned to the matching string is returned
+**ToLowercaseTransformer** - converts a node attribute value to lowercase
+**ToUppercaseTransformer** - converts a node attribute value to uppercase
+**TrimTransformer** - trims leading and trailing whitespace from a node attribute value
+**VersionNumberTransformer** - converts the Documentum repeating version label field to a non-repeating field that contains only the numeric version.
+
