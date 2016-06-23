@@ -40,3 +40,27 @@
 1. Note that this will only build the "core" OpenMigrate modules. You will need to build and dist each of the additional modules of OM that you are using (eg. distDctm for a Documentum project, distPuma and distSolr for a Solr Portal, etc)
 
 1. This will build a 'DIST' folder that will heretofore be known as "OM_HOME"
+
+**Troubleshooting**
+
+Seeing issues for `parseDateStrictly`? (Please note this only works for non-Documentum)
+
+1. Navigate to `build-files`, and create a `setenv-COMPUTERNAME.cmd`
+
+2. Make sure you set `DCTM_ROOT` and `DCTM_SHARED` to a dummy value.
+
+3. It should look like this: 
+```
+@echo off
+echo Setting %COMPUTERNAME%-specific environment variables (pre)...
+
+set JAVA_HOME=C:\Java\jdk1.7.0_67
+
+set ANT_HOME=C:\Apache\apache-ant-1.8.4
+
+set DCTM_ROOT=C:\NOPE
+set DCTM_SHARED=C:\NOPE
+
+echo JAVA_HOME = %JAVA_HOME%
+echo ANT_HOME = %ANT_HOME%
+```
