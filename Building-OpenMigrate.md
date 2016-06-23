@@ -64,3 +64,5 @@ set DCTM_SHARED=C:\NOPE
 echo JAVA_HOME = %JAVA_HOME%
 echo ANT_HOME = %ANT_HOME%
 ```
+
+4. If using documentum libraries like IDfTime, IDfValue then put the value for DCTM_ROOT as your documentum home eg: "C:\Program Files\Documentum" and shared folder is %DCTM_ROOT%\Shared. 
