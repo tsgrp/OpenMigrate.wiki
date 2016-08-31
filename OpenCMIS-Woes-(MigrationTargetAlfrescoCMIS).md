@@ -21,3 +21,16 @@ If you're using later versions of Alfresco, try disabling the thumbnail server. 
 ```
 system.thumbnail.generate=false
 ```
+
+# Behaviors Firing Multiple Times
+If you have Alfresco behaviors deployed that are getting called while you're migrating, there's a chance that you might be seeing your behaviors firing multiple times for each document that is created, especially if you have behaviors bound to the onUpdateProperties event.
+
+While OpenMigrate only sends 1 CMIS HTTP call to Alfresco to create a document, when Alfresco receives the message, it makes multiple calls to the internal Java API to set properties. In some cases, we've seen as many as one call per property, which would cause and onUpdateProperties behavior to fire once per property as well.
+
+To avoid this problem, make sure that the notification frequency of your behavior is set to TRANSACTION_COMMIT and not EVERY_EVENT. With TRANSACTION_COMMIT timing, the behaviors should only fire once per document being created.
+```
+public final void init()
+{
+     policyComponent.bindClassBehaviour( OnUpdatePropertiesPolicy.QNAME, ContentModel.TYPE_CONTENT, new JavaBehaviour(this, "onUpdateProperties", NotificationFrequency.EVERY_EVENT));
+}
+```
