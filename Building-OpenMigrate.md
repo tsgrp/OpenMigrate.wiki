@@ -27,8 +27,8 @@
 1. Navigate to the /build-files directory.
 
 1. Create a setenv-{computername}.bat and set the following variables:
-  * JAVA_HOME - path to java jdk
-  * ANT_HOME - path to appache-ant
+  * JAVA_HOME - path to Java jdk
+  * ANT_HOME - path to Apache-ant
   * OM_HOME - path to the /code folder for OpenMigrate
 
 1. Open a command prompt to the '/code' directory of OpenMigrate.
