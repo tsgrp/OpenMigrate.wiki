@@ -24,7 +24,7 @@
 
 1. Pull down OpenMigrate from SVN
 
-1. Naviagate the the /build-files directory.
+1. Navigate to the /build-files directory.
 
 1. Create a setenv-{computername}.bat and set the following variables:
   * JAVA_HOME - path to java jdk
