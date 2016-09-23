@@ -1,6 +1,9 @@
 **High Level Description of OpenMigrate PUMA**
 
-An OpenMigrate PUMA is an instance of OpenMigrate that runs based on a scheduled job (can be every 5 minutes, every day, etc.). Each time the job is run it executes a migration. There are two different types of runs, the initail run and delta runs. The initial run is only run once and will migrate all documents that fit the query criteria. On the initial run each document that is migrated over is put into a table in a SQL database. A Delta run is run on based on the frequencey of the job. During a delta run OpenMigrate will only migrate documents that fit the query criteria and that have a modifed date that is later than the latest modified date in the SQL table (this prevents migrating the same document every time the job runs).
+An OpenMigrate PUMA is an instance of OpenMigrate that runs based on a scheduled job (can be every 5 minutes, every day, etc.). Each time the job is run it executes a migration. There are two different types of runs, the initial run and delta runs. The initial run is only run once and will migrate all documents that fit the query criteria. On the initial run each document that is migrated over is put into a table in a SQL database. A Delta run is run on based on the frequency of the job. During a delta run OpenMigrate will only migrate documents that fit the query criteria and that have a modified date that is later than the latest modified date in the SQL table (this prevents migrating the same document every time the job runs).
+
+
+
 
 **Configuring your Solr Instance**
 
@@ -24,6 +27,15 @@ An OpenMigrate PUMA is an instance of OpenMigrate that runs based on a scheduled
 1. Open a command prompt to /solr-5.x.x/bin and run ```solr start```. This will start solr server on port 8983.
 
 1. Run ```solr stop -all``` if you need to stop the instance for any reason.
+
+**In the solr installation:**
+
+1. Add the solr-cell-4.9.0.jar to your {solr home}/collection1/lib folder
+1. Add solr-dataimporthandler-4.4.0.jar and solr-dataimporthandler-extras-4.4.0.jar to the lib folder
+1. Make sure your app-ctx.xml TargetSolrListener bean has the correct document type attributes listed
+1. Make sure your schema.xml in solr home/collection1/conf has the same attributes you added to the app-ctx.xml
+1. Restart the tomcat and run setenv-COMPUTER_NAME and om.bat from the OM project folder
+
 
 **Installing MySQL and Setting up Database**
 
