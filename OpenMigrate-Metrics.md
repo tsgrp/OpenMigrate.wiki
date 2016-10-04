@@ -43,7 +43,7 @@ To help locate performance bottlenecks and deduce the optimal number of threads,
 1. Kibana config import
   - Inside Kibana, go to Settings in the header bar. Click on Objects and then import. Import the export.json file with all the Kibana configs. 
 
-###Additional Information
+###Additional Information:
 1. The json and conf files are located in http://svn.tsgrp.com/repos/OpenMigrate/trunk/metrics
 1. In order to print stuff to the console while testing instead of hitting elastic search add
 ` output{
