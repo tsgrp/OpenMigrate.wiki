@@ -16,8 +16,10 @@ At the very bottom of this file are the bean declarations that make the fun of A
          </aop:aspect>
       </aop:config>
 ```
-1. **UseLoggerAnnotation.java** This is where the logging takes place. 
-1. **AbstractMigrationSource.java** and **AbstractMigrationTarget.java** contain all of the summation and timing logic. There are static loggers within these methods to catch the total time of all the listeners as well as the individual listener times. Both AbstractMigrationSource and AbstractMigrationTarget are Multi-thread safe so NO NEED TO PANIC. 
+1. UseLoggerAnnotation.java
+  - This is where the logging takes place. 
+1. AbstractMigrationSource.java and AbstractMigrationTarget.java
+  - Contain all of the summation and timing logic. There are static loggers within these methods to catch the total time of all the listeners as well as the individual listener times. Both AbstractMigrationSource and AbstractMigrationTarget are Multi-thread safe so NO NEED TO PANIC. 
 
 ##ELK Setup:
 1. Download and unzip elasticsearch https://www.elastic.co/downloads/elasticsearch
@@ -30,5 +32,11 @@ At the very bottom of this file are the bean declarations that make the fun of A
 1. Download and unzip logstash https://www.elastic.co/downloads/logstash
 1. Run bin/logstash.bat
 1. Logstash config files
-   -asdfasdf
+  - Mps-om-logs.conf goes in the root logstash folder. 
+  - Change the path inside the conf file to the directory in which om logs are present. 
+1. Open a command window inside the logstash bin folder. Run logstash -f ..\mps-om-logs.conf --configtest to check for any syntax errors in the conf file. Once it passes the configtest, run logstash -f ..\<myfile>.conf to pull the data. 
+1. Kibana config import
+  - Inside Kibana, go to Settings in the header bar. Click on Objects and then import. Import the export.json file with all the Kibana configs from my local build. 
+
+
 
