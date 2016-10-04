@@ -8,7 +8,7 @@ To help locate performance bottlenecks and deduce the optimal number of threads,
   1. Add the "<aop:config>" tags to specify that it is using AOP
   1. Add the "<aop:aspect>" tags pointing at the UseLoggerAnnotation
   1. Add "<aop:pointcut>" to point at specific packages 
-  1. Add "<aop:around pointcut-ref>" to point at specific methods
+  1. Add <aop:around pointcut-ref> to point at specific methods
 
 ```groovy
     <bean id="loggerAnnotations" class="com.tsgrp.migration.annot.UseLoggerAnnotation"/>
