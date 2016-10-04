@@ -19,7 +19,6 @@ To help locate performance bottlenecks and deduce the optimal number of threads,
          </aop:aspect>
       </aop:config>
 ```
-1. 
 ##Files of Note
 1. UseLoggerAnnotation.java
   - This is where the logging takes place. 
