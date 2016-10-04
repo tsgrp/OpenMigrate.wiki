@@ -34,7 +34,7 @@ At the very bottom of this file are the bean declarations that make the fun of A
 1. Logstash config files
   - Mps-om-logs.conf goes in the root logstash folder. 
   - Change the path inside the conf file to the directory in which om logs are present. 
-1. Open a command window inside the logstash bin folder. Run logstash -f ..\mps-om-logs.conf --configtest to check for any syntax errors in the conf file. Once it passes the configtest, run logstash -f ..\<myfile>.conf to pull the data. 
+1. Open a command window inside the logstash bin folder. Run `logstash -f ..\mps-om-logs.conf --configtest` to check for any syntax errors in the conf file. Once it passes the configtest, run `logstash -f ..\<myfile>.conf` to pull the data. 
 1. Kibana config import
   - Inside Kibana, go to Settings in the header bar. Click on Objects and then import. Import the export.json file with all the Kibana configs from my local build. 
 
