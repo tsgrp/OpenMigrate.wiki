@@ -32,13 +32,12 @@ At the very bottom of this file are the bean declarations that make the fun of A
 1. Download and unzip logstash https://www.elastic.co/downloads/logstash
 1. Run bin/logstash.bat
 1. Logstash config files
-  - Mps-om-logs.conf goes in the root logstash folder. 
+  - sample-om-logs.conf goes in the root logstash folder. 
   - Change the path inside the conf file to the directory in which om logs are present. 
-1. Open a command window inside the logstash bin folder. Run `logstash -f ..\mps-om-logs.conf --configtest` to check for any syntax errors in the conf file. Once it passes the configtest, run `logstash -f ..\<myfile>.conf` to pull the data. 
+1. Open a command window inside the logstash bin folder. Run `logstash -f ..\sample-om-logs.conf --configtest` to check for any syntax errors in the conf file. Once it passes the configtest, run `logstash -f ..\<myfile>.conf` to pull the data. 
 1. Kibana config import
   - Inside Kibana, go to Settings in the header bar. Click on Objects and then import. Import the export.json file with all the Kibana configs from my local build. 
 
 ###Kibana Dashboard
-The Kibana Dashboard is helpful in that it contains graphs representing the data we just extracted. There is no limit to the amount of graphs you can put on this dashboard. At the moment the dashboard contains bar graphs representing various aspects of the logs. Most of the data in these graphs is compiled from the saved searches I have made in the Kibana database. 
+The Kibana Dashboard is helpful in that it contains graphs representing the data we just extracted. There is no limit to the amount of graphs you can put on this dashboard. Most of the data in these graphs is compiled from the saved searches I have made in the Kibana database. The search bar allows you to query the database. 
 
-![](chrome-extension://fdpohaocaechififmbbbbbknoalclacl/capture/index.html?src=screencapture-localhost-5601-app-kibana-1475593222712.png)
