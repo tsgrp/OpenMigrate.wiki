@@ -7,9 +7,14 @@ To help locate performance bottlenecks and deduce the optimal number of threads,
 ###AOP Configuration 
 1. Files to Note "app.ctx.xml" 
 At the very bottom of this file are the bean declarations that make the fun of AOP happen. As you can see there are 'point-cut' and 'around' tags that reference what package we are going to be using. Your bean declaration should be set up similar to the example below. Before the point cuts are declared we must point the bean to the UseLoggerAnnotations file that contains the log statements we will be executing 
-`<bean id="loggerAnnotations" class="com.tsgrp.migration.annot.UseLoggerAnnotation" />
-   <aop:config>
-       <aop:aspect ref="loggerAnnotations">
-           <aop:pointcut id="sourceListeners" expression="execution(* com.tsgrp.migration.source.*.*(..))" />
-           		<aop:around pointcut-ref="sourceListeners" method="logMethod" />` 
+```groovy
+    <bean id="loggerAnnotations" class="com.tsgrp.migration.annot.UseLoggerAnnotation"/>
+      <aop:config>
+         <aop:aspect ref="loggerAnnotations">
+             <aop:pointcut id="sourceListeners" expression="execution(* com.tsgrp.migration.source.*.*(..))" />
+           		<aop:around pointcut-ref="sourceListeners" method="logMethod" />
+         </aop:aspect>
+      </aop:config>
+```
+
  
