@@ -8,4 +8,6 @@ http://svn.tsgrp.com/repos/OpenMigrate/branches/internal/logger_metrics
 1. See the wiki page for configuring OM:
 https://github.com/tsgrp/OpenMigrate/wiki/Building-OpenMigrate
 1. See the wiki page for how to run your first migration!
+https://github.com/tsgrp/OpenMigrate/wiki/Executing-a-Migration To keep things simple., use the sample-excel-fs-to-fs project at <OM>\code\projects\samples\sample-excel-fs-to-fs. 
+
  
