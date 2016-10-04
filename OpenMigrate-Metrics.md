@@ -4,17 +4,16 @@ To help locate performance bottlenecks and deduce the optimal number of threads,
 ###AOP Bean Config:
 1. Open up App-ctx.xml
 1. At the top of the App-ctx.xml comment out `<!DOCTYPE beans PUBLIC "-//SPRING//DTD BEAN 2.0//EN" "http://www.springframework.org/dtd/spring-beans-2.0.dtd">`
+1. Add the following at the top of the file `<beans xmlns="http://www.springframework.org/schema/beans"
+   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+   xmlns:aop="http://www.springframework.org/schema/aop"
+   xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans-2.5.xsd http://www.springframework.org/schema/aop http://www.springframework.org/schema/aop/spring-aop-2.5.xsd">`
 1. At the bottom of the App-ctx.xml add the following
   1. Add the "bean id" and point it to the UseLoggerAnnotation class which contains all of the log statements.
   1. Add the "aop:config" tags to specify that it is using AOP
   1. Add the "aop:aspect" tags pointing at the UseLoggerAnnotation
   1. Add "aop:pointcut" to point at specific packages 
   1. Add "aop:around pointcut-ref" to point at specific methods
-  1. Add the following at the top of the file
-     - `<beans xmlns="http://www.springframework.org/schema/beans"
-   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-   xmlns:aop="http://www.springframework.org/schema/aop"
-   xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans-2.5.xsd http://www.springframework.org/schema/aop http://www.springframework.org/schema/aop/spring-aop-2.5.xsd">`
 ```groovy
     <bean id="loggerAnnotations" class="com.tsgrp.migration.annot.UseLoggerAnnotation"/>
       <aop:config>
