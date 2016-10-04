@@ -10,15 +10,11 @@ To help locate performance bottlenecks and deduce the optimal number of threads,
   1. Add the "aop:aspect" tags pointing at the UseLoggerAnnotation
   1. Add "aop:pointcut" to point at specific packages 
   1. Add "aop:around pointcut-ref" to point at specific methods
-  1. Add the following packages
-    - com.tsgrp.migration.source
-    - com.tsgrp.migration.target
-    - com.tsgrp.migration.mapping
-    - com.tsgrp.migration.event.source.listener
-    - com.tsgrp.migration.event.target.listener
-    - com.tsgrp.migration.mapping.listener
-    - com.tsgrp.migration.event.target
-    - com.tsgrp.migration.event.source
+  1. Add the following at the top of the file
+     - `<beans xmlns="http://www.springframework.org/schema/beans"
+   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+   xmlns:aop="http://www.springframework.org/schema/aop"
+   xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans-2.5.xsd http://www.springframework.org/schema/aop http://www.springframework.org/schema/aop/spring-aop-2.5.xsd">`
 ```groovy
     <bean id="loggerAnnotations" class="com.tsgrp.migration.annot.UseLoggerAnnotation"/>
       <aop:config>
