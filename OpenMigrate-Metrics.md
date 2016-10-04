@@ -51,8 +51,8 @@ To help locate performance bottlenecks and deduce the optimal number of threads,
 		codec => rubydebug
 	}`
 at the bottom of the sample-om-logs.conf file. 
-1. To create custom patterns within logstash create a new folder called 'patterns' in the logstash root directory and within this folder add a file called "starpattern".
-  - Within the starpattern file add custom patterns for logstash.
+1. To create custom patterns within logstash create a new folder called 'patterns' in the logstash root directory and within this folder add a file called "customPatterns".
+  - Within the customPatterns file add custom patterns for logstash.
 1. To filter these custom patterns go to the "sample-om-logs.conf" and add regex pattern to the "match=>" section
   - First block catches the summations
   - Second block catches the individual timings 
