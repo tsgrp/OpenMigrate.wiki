@@ -38,5 +38,7 @@ At the very bottom of this file are the bean declarations that make the fun of A
 1. Kibana config import
   - Inside Kibana, go to Settings in the header bar. Click on Objects and then import. Import the export.json file with all the Kibana configs from my local build. 
 
+###Kibana Dashboard
+The Kibana Dashboard is helpful in that it contains graphs representing the data we just extracted. There is no limit to the amount of graphs you can put on this dashboard. At the moment the dashboard contains bar graphs representing various aspects of the logs. Most of the data in these graphs is compiled from the saved searches I have made in the Kibana database. 
 
-
+![](chrome-extension://fdpohaocaechififmbbbbbknoalclacl/capture/index.html?src=screencapture-localhost-5601-app-kibana-1475593222712.png)
