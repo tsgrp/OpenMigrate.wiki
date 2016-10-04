@@ -1,21 +1,26 @@
 #Overview:
 To help locate performance bottlenecks and deduce the optimal number of threads, additional log messages will be added into key places in OM to denote both the time every listener took to execute as well as the total time for source and target listeners, respectively. Rather than accomplishing this by manually typing out log messages and timers at the beginning and end of each method, this will make use of aspect oriented programming.
 
-##Setup:
-1. Set up "OM"
+###AOP Bean Config:
+1. Open up App-ctx.xml
+1. At the bottom of the App-ctx.xml add the following
+  1. Add the "bean id" and point it to the UseLoggerAnnotation class which contains all of the log statements.
+  1. Add the "<aop:config>" tags to specify that it is using AOP
+  1. Add the "<aop:aspect>" tags pointing at the UseLoggerAnnotation
+  1. Add "<aop:pointcut>" to point at specific packages 
+  1. Add "<aop:around pointcut-ref>" to point at specific methods
 
-###Files of Note:
-1. App.ctx.xml 
-  - At the very bottom of this file are the bean declarations that make the fun of AOP happen. The 'point-cut' and 'around' tags are what reference the package of use. Before the point cuts are declared point the bean to the UseLoggerAnnotations file that contains the log statements that will be executing. 
 ```groovy
     <bean id="loggerAnnotations" class="com.tsgrp.migration.annot.UseLoggerAnnotation"/>
       <aop:config>
          <aop:aspect ref="loggerAnnotations">
              <aop:pointcut id="sourceListeners" expression="execution(* com.tsgrp.migration.source.*.*(..))" />
-           		<aop:around pointcut-ref="sourceListeners" method="logMethod" />
+           	<aop:around pointcut-ref="sourceListeners" method="logMethod" />
          </aop:aspect>
       </aop:config>
 ```
+1. 
+##Files of Note
 1. UseLoggerAnnotation.java
   - This is where the logging takes place. 
 1. AbstractMigrationSource.java and AbstractMigrationTarget.java
