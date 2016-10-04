@@ -4,9 +4,9 @@ To help locate performance bottlenecks and deduce the optimal number of threads,
 ##Setup:
 1. Set up "OM"
 
-###AOP Configuration 
+##Files of Note:
 1. Files to Note "app.ctx.xml" 
-At the very bottom of this file are the bean declarations that make the fun of AOP happen. As you can see there are 'point-cut' and 'around' tags that reference what package we are going to be using. Your bean declaration should be set up similar to the example below. Before the point cuts are declared we must point the bean to the UseLoggerAnnotations file that contains the log statements we will be executing 
+At the very bottom of this file are the bean declarations that make the fun of AOP happen. As you can see there are 'point-cut' and 'around' tags that reference what package we are going to be using. Your bean declaration should be set up similar to the example below. Before the point cuts are declared we must point the bean to the UseLoggerAnnotations file that contains the log statements that we will be executing. 
 ```groovy
     <bean id="loggerAnnotations" class="com.tsgrp.migration.annot.UseLoggerAnnotation"/>
       <aop:config>
@@ -16,5 +16,7 @@ At the very bottom of this file are the bean declarations that make the fun of A
          </aop:aspect>
       </aop:config>
 ```
+1. **UseLoggerAnnotation.java** This is where the logging takes place. 
+1. **AbstractMigrationSource.java** and **AbstractMigrationTarget.java** contain all of the summation and timing logic. There are static loggers within these methods to catch the total time of all the listeners as well as the individual listener times. 
 
  
