@@ -5,8 +5,8 @@ To help locate performance bottlenecks and deduce the optimal number of threads,
 1. Set up "OM"
 
 ###Files of Note:
-1.App.ctx.xml 
-At the very bottom of this file are the bean declarations that make the fun of AOP happen. The 'point-cut' and 'around' tags are what reference the package of use. Before the point cuts are declared point the bean to the UseLoggerAnnotations file that contains the log statements that will be executing. 
+1. App.ctx.xml 
+  - At the very bottom of this file are the bean declarations that make the fun of AOP happen. The 'point-cut' and 'around' tags are what reference the package of use. Before the point cuts are declared point the bean to the UseLoggerAnnotations file that contains the log statements that will be executing. 
 ```groovy
     <bean id="loggerAnnotations" class="com.tsgrp.migration.annot.UseLoggerAnnotation"/>
       <aop:config>
@@ -33,7 +33,7 @@ At the very bottom of this file are the bean declarations that make the fun of A
 1. Download and unzip logstash https://www.elastic.co/downloads/logstash
 1. Run bin/logstash.bat
 1. Logstash config files
-  - sample-om-logs.conf goes in the root logstash folder. 
+  - "sample-om-logs.conf" goes in the root logstash folder. 
   - Change the path inside the conf file to the directory in which om logs are present. 
 1. Open a command window inside the logstash bin folder. Run `logstash -f ..\sample-om-logs.conf --configtest` to check for any syntax errors in the conf file. Once it passes the configtest, run `logstash -f ..\<myfile>.conf` to pull the data. 
 1. Kibana config import
@@ -49,6 +49,7 @@ At the very bottom of this file are the bean declarations that make the fun of A
 at the bottom of the sample-om-logs.conf file. 
 1. To create custom patterns within logstash create a new folder called 'patterns' in the logstash root directory and within this folder add a file called "starpattern".
   - Within the starpattern file add custom patterns for logstash.
+1. To filter these custom patterns go to the "sample-om-logs.conf" and add regex pattern to the "match=>" section
 1. Logstash works for multiple lines via the grok patterns. 
   - The multiline codec will collapse multiline messages and merge them into a single event resulting in readable output.
   - The Migration Statistics are parsed in these grok patterns as well to show 'Migrated Count', 'Ignored Count', 'Failed Count', 'Aborted Count', and 'Items left in log at close'.
