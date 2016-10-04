@@ -19,7 +19,7 @@ To help locate performance bottlenecks and deduce the optimal number of threads,
          </aop:aspect>
       </aop:config>
 ```
-##Files of Note
+##Files of Note:
 1. UseLoggerAnnotation.java
   - This is where the logging takes place. 
 1. AbstractMigrationSource.java and AbstractMigrationTarget.java
