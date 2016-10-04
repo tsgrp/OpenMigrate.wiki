@@ -4,7 +4,7 @@ To help locate performance bottlenecks and deduce the optimal number of threads,
 ##Setup:
 1. Set up "OM"
 
-##Files of Note:
+###Files of Note:
 1. Files to Note "app.ctx.xml" 
 At the very bottom of this file are the bean declarations that make the fun of AOP happen. As you can see there are 'point-cut' and 'around' tags that reference what package we are going to be using. Your bean declaration should be set up similar to the example below. Before the point cuts are declared we must point the bean to the UseLoggerAnnotations file that contains the log statements that we will be executing. 
 ```groovy
@@ -17,6 +17,18 @@ At the very bottom of this file are the bean declarations that make the fun of A
       </aop:config>
 ```
 1. **UseLoggerAnnotation.java** This is where the logging takes place. 
-1. **AbstractMigrationSource.java** and **AbstractMigrationTarget.java** contain all of the summation and timing logic. There are static loggers within these methods to catch the total time of all the listeners as well as the individual listener times. 
+1. **AbstractMigrationSource.java** and **AbstractMigrationTarget.java** contain all of the summation and timing logic. There are static loggers within these methods to catch the total time of all the listeners as well as the individual listener times. Both AbstractMigrationSource and AbstractMigrationTarget are Multi-thread safe so NO NEED TO PANIC. 
 
- 
+##ELK Setup:
+1. Download and unzip elasticsearch https://www.elastic.co/downloads/elasticsearch
+1. Run bin/elasticsearch.bat.
+1. Hit localhost:9200 to check that elasticsearch is running. 
+1. If curl is not installed on your cmd, the Chrome plugin Sense(beta) is built to work automatically with elastic search and is very easy to use. 
+1. Download and unzip kibana https://www.elastic.co/downloads/kibana
+1. Run bin/kibana.bat
+1. Hit localhost:5601 to check that kibana is up and running. Ignore any messages about missing indices, since we haven't built any yet, ONCE AGAIN NO NEED TO PANIC.
+1. Download and unzip logstash https://www.elastic.co/downloads/logstash
+1. Run bin/logstash.bat
+1. Logstash config files
+   -asdfasdf
+
