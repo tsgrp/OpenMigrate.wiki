@@ -50,6 +50,10 @@ at the bottom of the sample-om-logs.conf file.
 1. To create custom patterns within logstash create a new folder called 'patterns' in the logstash root directory and within this folder add a file called "starpattern".
   - Within the starpattern file add custom patterns for logstash.
 1. To filter these custom patterns go to the "sample-om-logs.conf" and add regex pattern to the "match=>" section
+  - First block catches the summations
+  - Second block catches the individual timings 
+  - Third block catches the migration log statistics 
+  - Fourth block is a generic log message
 1. Logstash works for multiple lines via the grok patterns. 
   - The multiline codec will collapse multiline messages and merge them into a single event resulting in readable output.
   - The Migration Statistics are parsed in these grok patterns as well to show 'Migrated Count', 'Ignored Count', 'Failed Count', 'Aborted Count', and 'Items left in log at close'.
