@@ -6,7 +6,7 @@
 # AlfrescoCMIS Source
 
 # AlfrescoCMIS Target
-* **Audit Creator** - This will add an audit into Alfresco audit `AlfrescoAuditCreator`
+* **Audit Creator** - If audit trail exist as an attribute on the node, this adds the audit trail to the target node and migrates it in.`AlfrescoAuditCreator`
 
 # FileSystem Source
 
