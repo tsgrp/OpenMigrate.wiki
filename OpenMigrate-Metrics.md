@@ -41,7 +41,8 @@ To help locate performance bottlenecks and deduce the optimal number of threads,
 1. Download and unzip logstash https://www.elastic.co/downloads/logstash
 1. Run bin/logstash.bat
 1. Logstash config files
-  - "sample-om-logs.conf" goes in the root logstash folder. 
+  - "sample-om-logs.conf" goes in the root logstash folder.
+  - Copy the "patterns" folder in the root logstash folder.
   - Change the path inside the conf file to the directory in which om logs are present. 
 1. Open a command window inside the logstash bin folder. Run `logstash -f ..\sample-om-logs.conf --configtest` to check for any syntax errors in the conf file. Once it passes the configtest, run `logstash -f ..\<myfile>.conf` to pull the data. 
 1. Kibana config import
