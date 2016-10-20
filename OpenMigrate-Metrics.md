@@ -36,7 +36,7 @@ To help locate performance bottlenecks and deduce the optimal number of threads,
 1. Hit localhost:9200 to check that elasticsearch is running. 
 1. If curl is not installed, the Chrome plugin Sense(beta) is built to work automatically with elastic search and is very easy to use. 
 1. Download and unzip kibana https://www.elastic.co/downloads/kibana
-1. Run bin/kibana.bat
+1. Run bin/kibana.bat 
 1. Hit localhost:5601 to check that kibana is up and running. Ignore any messages about missing indices, since non have been built yet.
 1. Download and unzip logstash https://www.elastic.co/downloads/logstash
 1. Run bin/logstash.bat
@@ -45,8 +45,12 @@ To help locate performance bottlenecks and deduce the optimal number of threads,
   - Copy the "patterns" folder in the root logstash folder.
   - Change the path inside the conf file to the directory in which om logs are present. 
 1. Open a command window inside the logstash bin folder. Run `logstash -f ..\sample-om-logs.conf --configtest` to check for any syntax errors in the conf file. Once it passes the configtest, run `logstash -f ..\<myfile>.conf` to pull the data. 
+1. To check whether or not anything hit the elastic search database enter the following command in the sense plugin: 
+  - GET /_search
+    - It will display the amount of hits in the database if anything is there. 
 1. Kibana config import
   - Inside Kibana, go to Settings in the header bar. Click on Objects and then import. Import the export.json file with all the Kibana configs. 
+  - Inside the settings go to "Indices" and click on the Time-field name to make sure they are set to log_timestamp 
 
 ###Additional Information:
 1. The json and conf files are located in http://svn.tsgrp.com/repos/OpenMigrate/trunk/metrics
