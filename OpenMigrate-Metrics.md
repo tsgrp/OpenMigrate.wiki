@@ -48,6 +48,8 @@ To help locate performance bottlenecks and deduce the optimal number of threads,
 1. To check whether or not anything hit the elastic search database enter the following command in the sense plugin: 
   - GET /_search
     - It will display the amount of hits in the database if anything is there. 
+1. If for ever reason a database clear is necessary type in this command into the sense plugin:
+  - DELETE /logstash-stat
 1. Kibana config import
   - Inside Kibana, go to Settings in the header bar. Click on Objects and then import. Import the export.json file with all the Kibana configs. 
   - Inside the settings go to "Indices" and click on the Time-field name to make sure they are set to log_timestamp 
