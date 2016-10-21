@@ -33,10 +33,12 @@ To help locate performance bottlenecks and deduce the optimal number of threads,
 ##ELK Setup:
 1. Download and unzip elasticsearch https://www.elastic.co/downloads/elasticsearch
 1. Run bin/elasticsearch.bat.
+   - the second to bottom line should read `[Scorcher] started`.
 1. Hit localhost:9200 to check that elasticsearch is running. 
-1. If curl is not installed, the Chrome plugin Sense(beta) is built to work automatically with elastic search and is very easy to use. 
-1. Download and unzip kibana https://www.elastic.co/downloads/kibana
-1. Run bin/kibana.bat 
+1. If curl is not installed on your machine, install the Chrome Sense plugin. The Sense plugin is automatically configured to work with ElasticSearch. 
+1. Download and unzip kibana https://www.elastic.co/downloads/kibana.
+1. Run bin/kibana.bat. 
+   - the following line should appear `[info][status][plugin:elasticsearch@1.0.0] Status changed from yellow to green - Kibana index ready`.
 1. Hit localhost:5601 to check that kibana is up and running. Ignore any messages about missing indices, since non have been built yet.
 1. Download and unzip logstash https://www.elastic.co/downloads/logstash
 1. Run bin/logstash.bat
