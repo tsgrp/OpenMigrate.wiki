@@ -31,31 +31,7 @@ To help locate performance bottlenecks and deduce the optimal number of threads,
 
 
 ##ELK Setup:
-1. Download and unzip elasticsearch https://www.elastic.co/downloads/elasticsearch
-1. Run bin/elasticsearch.bat.
-   - the second to bottom line should read `[Scorcher] started`.
-1. Hit localhost:9200 to check that elasticsearch is running. 
-1. If curl is not installed on your machine, install the Chrome Sense plugin. The Sense plugin is automatically configured to work with ElasticSearch. 
-1. Download and unzip kibana https://www.elastic.co/downloads/kibana.
-1. Run bin/kibana.bat. 
-   - the following line should appear `[info][status][plugin:elasticsearch@1.0.0] Status changed from yellow to green - Kibana index ready`.
-1. Hit localhost:5601 to check that kibana is up and running. Ignore any messages about missing indices, since non have been built yet.
-1. Download and unzip logstash https://www.elastic.co/downloads/logstash
-1. Run bin/logstash.bat
-1. Logstash config files
-  - "sample-om-logs.conf" goes in the root logstash folder.
-  - Copy the "patterns" folder in the root logstash folder.
-  - Change the path inside the conf file to the directory in which om logs are present. 
-1. Open a command window inside the logstash bin folder. Run `logstash -f ..\sample-om-logs.conf --configtest` to check for any syntax errors in the conf file. Once it passes the configtest, run `logstash -f ..\<myfile>.conf` to pull the data. 
-1. To check whether or not anything hit the elastic search database enter the following command in the sense plugin: 
-  - GET /_search
-    - It will display the amount of hits in the database if anything is there. 
-1. If for ever reason a database clear is necessary type in this command into the sense plugin:
-  - DELETE /logstash-stat
-1. Kibana config import
-  - Inside Kibana, go to Settings in the header bar. Click on Objects and then import. Import the export.json file with all the Kibana configs. 
-  - Inside the settings go to "Indices" and click on the Time-field name to make sure they are set to log_timestamp 
-
+For Setting up ELK please refer to the OC Enhanced Logging Github page.
 ###Additional Information:
 1. The json and conf files are located in http://svn.tsgrp.com/repos/OpenMigrate/trunk/metrics
 1. In order to print stuff to the console while testing instead of hitting elastic search add
