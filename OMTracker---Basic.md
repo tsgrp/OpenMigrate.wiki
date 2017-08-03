@@ -1,7 +1,3 @@
-# OMTracker
-
-Welcome to the OMTracker wiki.
-
 ## What is it?
 
 A data tracking tool (Dashboard) that demonstrates OpenMigrate's migration process via OM's Restful APIs endpoints.
