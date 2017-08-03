@@ -27,4 +27,4 @@ Welcome to the OpenMigrate wiki! To view demos and download the OpenMigrate sour
 [[Listener List]]
 
 # OMTracker Resources
-[[OMTracker [basic]]]
+[[OMTracker_Basic]]
