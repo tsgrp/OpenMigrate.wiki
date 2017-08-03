@@ -4,8 +4,10 @@ A data tracking tool (Dashboard) that demonstrates OpenMigrate's migration proce
 It's built by Angular(4) JavaScript framework and wrapped with Electron as a desktop application.
 
 ## Supported Platforms
-* Windows 10 & 7 - Both 64 and 32 bit.
-* Mac - Coming soon.
+
+* Application Current version: 1.0.1
+* Windows: 10 & 7 - Both 64 and 32 bit.
+* Mac: Coming soon.
 
 ## Basic Application Architecture
 
