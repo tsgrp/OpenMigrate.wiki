@@ -6,7 +6,7 @@
 
 ## How to install AngularCLI
 
-After you have node >4 and npm >3, please run `npm install -g @angular/cli`.
+After you have node >4 and npm >3, please run `npm install -g @angular/cli` in console.
 Above command does not just install angular itself, it also install all other Angular related and must-have dependencies such as Webpack and angular compiler.
 
 ## Getting Started
@@ -17,7 +17,9 @@ After checking out the code, remember to first run `npm install` to install all 
 
 For example, run `ng generate component component-name` to generate a new component.
 You can also use `ng generate directive|pipe|service|class|module NAMEYOUWANT`.
-You can add `--dry-run` at the end, the console would print out files that will be created by your comment. After you make sure it looks good, you can remove the --dry-run and rerun it. It is the best way to test out your blueprint before apply it.
+
+Tips:
+You can append `--dry-run` at the end for each command, the console would print out files that will be created by your comment. After you make sure it looks good, you can remove the --dry-run and rerun it. It is the best way to test out your blueprint before apply it.
 
 ## Development server
 
