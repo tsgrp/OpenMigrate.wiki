@@ -28,3 +28,5 @@ Welcome to the OpenMigrate wiki! To view demos and download the OpenMigrate sour
 
 # OMTracker Resources
 [[OMTracker_Basic]]
+
+[[OMTracker_HowToUseAsEndUser]]
