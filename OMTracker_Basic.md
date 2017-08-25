@@ -17,7 +17,7 @@ It's built by Angular(4) JavaScript framework and wrapped with Electron as a des
 * [Webpack](https://webpack.github.io/) (Module Bundler)
 * LiveReload on Development Server (Auto detect changes and reload application)
 * Karma, Jasmine and Protractor (Testing frameworks)
-* [bootstrap](https://getbootstrap.com/docs/3.3/) (Main CSS Framework)
+* [bootstrap 3](https://getbootstrap.com/docs/3.3/) (Main CSS Framework)
 * [ng2-charts](http://valor-software.com/ng2-charts/) (Interactive Angular charts library based on Chart.js)
 
 ## Basic Folder Structure
