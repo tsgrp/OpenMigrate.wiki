@@ -1,6 +1,6 @@
 ## Prerequisites
 
-* node > 4
+* node > 6.9.0
 * npm > 3
 * @angular/cli > 1
 
