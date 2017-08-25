@@ -2,7 +2,7 @@
 
 * node > 6.9.0
 * npm > 3
-* @angular/cli > 1
+* @angular/cli > 1.0
 
 ## How to install AngularCLI
 
