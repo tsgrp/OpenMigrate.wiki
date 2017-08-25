@@ -6,7 +6,7 @@
 
 ## How to install AngularCLI
 
-After you have node >4 and npm >3, please run `npm install -g @angular/cli` in console.
+After you have node > 6.9.0 and npm > 3, please run `npm install -g @angular/cli` in console.
 Above command does not just install angular itself, it also install all other Angular related and must-have dependencies such as Webpack and angular compiler.
 
 ## Getting Started
