@@ -4,6 +4,10 @@
 * npm > 3
 * @angular/cli > 1.0
 
+## Tips on handling different versions of Node/Npm
+
+We recommend using [Nodist](https://github.com/marcelklehr/nodist). It is a natural NodeJS and Npm version manager for windows. It is highly recommended to uninstall all existing NodeJS & Npm before installing Nodist.
+
 ## How to install AngularCLI
 
 After you have node > 6.9.0 and npm > 3, please run `npm install -g @angular/cli` in console.
