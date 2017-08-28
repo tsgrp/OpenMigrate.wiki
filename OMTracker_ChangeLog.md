@@ -5,17 +5,17 @@
 * App does not lose data when switching pages.
 * Add delete-app-data (LocalStorage) feature & button in dropdown menu.
 * Add import-sample-data (LocalStorage) feature & button in dropdown menu for easy demo.
-* Server-Alert-Message popup modal is now closeable.
-* Add 30 & 60 seconds refresh rate option in Setting page.
+* Server-Alert-Message popup modal is now close-able.
+* Add 30 & 60 seconds refresh rate options in Setting page.
 * documentPerSecond widget is now displaying full number instead of applying Math's floating.
 * Allow user to change app, dashboard, and memory pages APIs endpoint in Setting page.
-* Dropdown men contact-us button is now linked to tsg website contact form.
+* Dropdown menu contact-us button is now linked to TSG website contact form.
 * Be able to bundle build outputs into a WAR archive.
 
 ## Version 1.0.1
 
-* Fixed timeRemaining widget calcation.
-* Updated webpack package methods so we can have smaller file sizing.
+* Fixed timeRemaining widget calculation.
+* Updated Webpack package methods so we can have smaller file sizing.
 * Improved overall style.
 * Widgets can now be displayed in hours:mins:sec format.
 
