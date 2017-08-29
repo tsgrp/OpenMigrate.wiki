@@ -57,7 +57,7 @@ Verify each of the "MappingModel" beans has the following structure:
 In the `config-details.xml` file verify that all of the "MappingModel" beans you defined in `core-map-ctx.xml` are defined within the `<config>...</config>` tags.
 
 Verify each of the mapping model beans have the following structure for each of the target attributes of this migration:
-```groovy
+```xml
 <mapping-model-one>
    <name>Mapping Model One</name>
    <mappping-criteria>
