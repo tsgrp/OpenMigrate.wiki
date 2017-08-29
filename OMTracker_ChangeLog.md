@@ -12,6 +12,7 @@
 * Dropdown menu contact-us button is now linked to TSG website contact form.
 * Be able to bundle build outputs into a WAR archive.
 * Allow users to change "Oracle Database Endpoint" in Setting page.
+* Add new page DOC (link in dropdown menu) to show math formula for Dashboard page widgets.
 
 ## Version 1.0.1
 
