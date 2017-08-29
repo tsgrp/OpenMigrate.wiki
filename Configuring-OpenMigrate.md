@@ -1,4 +1,4 @@
-#High Level Description of Migration Pipeline
+# High Level Description of Migration Pipeline
 OpenMigrate is a highly configurable product, as it can transfer items from various sources to as many targets. The following overview will help understand the process and provide a backbone for configuration.
 
 All migrations transfer data from the source to the target through this process: 
@@ -11,13 +11,13 @@ All migrations transfer data from the source to the target through this process:
 
 1. The **Target** layer receives and processes the mapped items.
 
-##Source
+## Source
 Refer to the appropriate page below for documentation on each specific source.
 
-##Mapping
+## Mapping
 Mapping configurations are handled by two files: `core-map-ctx.xml` and `config-details.xml`. Mapping configurations are all applied in order to each node unless they are bound by criteria that the node does not meet, in which case the specific mapping will be skipped for that node. Be mindful that this behavior may cause mappings to override each other.
 
-###Mapping Configuration
+### Mapping Configuration
 In the `core-map-ctx.xml` file verify there are at least three beans "MappingProcessorContainer", "ApplyMappingProcessor" and "MappingModel". The first contains all the mapping layers of this migration, the second is the engine that applies the mapping and the third describes the model used during the mapping.
 
 Verify the "MappingProcessorContainer" has the following structure:
@@ -53,7 +53,7 @@ Verify each of the "MappingModel" beans has the following structure:
 ```
 *Note: The use of the transformer factory is optional as some migrations do not require transformations to their attributes or values. Read the [[Transformer Factory Detail]] for more information.*
 
-###Mapping Details
+### Mapping Details
 In the `config-details.xml` file verify that all of the "MappingModel" beans you defined in `core-map-ctx.xml` are defined within the `<config>...</config>` tags.
 
 Verify each of the mapping model beans have the following structure for each of the target attributes of this migration:
@@ -73,7 +73,7 @@ Verify each of the mapping model beans have the following structure for each of 
 </mapping-model-one>
 ```
 
-##Target
+## Target
 Refer to the appropriate page below for documentation on each specific target.
 
 * [[Solr Target Configuration]]
