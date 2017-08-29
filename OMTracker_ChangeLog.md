@@ -10,7 +10,8 @@
 * documentPerSecond widget is now displaying full number instead of applying Math's floating.
 * Allow user to change app, dashboard, and memory pages APIs endpoint in Setting page.
 * Dropdown menu contact-us button is now linked to TSG website contact form.
-* Be able to bundle build outputs into a WAR archive
+* Be able to bundle build outputs into a WAR archive.
+* Allow users to change "Oracle Database Endpoint" in Setting page.
 
 ## Version 1.0.1
 
