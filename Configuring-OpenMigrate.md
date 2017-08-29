@@ -21,7 +21,7 @@ Mapping configurations are handled by two files: `core-map-ctx.xml` and `config-
 In the `core-map-ctx.xml` file verify there are at least three beans "MappingProcessorContainer", "ApplyMappingProcessor" and "MappingModel". The first contains all the mapping layers of this migration, the second is the engine that applies the mapping and the third describes the model used during the mapping.
 
 Verify the "MappingProcessorContainer" has the following structure:
-```groovy
+```xml
     <bean id="MappingProcessorContainer" class="com.tsgrp.migration.mapping.MappingProcessorContainer" scope="prototype">
         <property name="mappingProcessors">
             <list>
@@ -34,14 +34,14 @@ Verify the "MappingProcessorContainer" has the following structure:
 ```
 
 Verify each of the "ApplyMappingProcessor" beans has the following structure:
-```groovy
+```xml
     <bean id="ApplyMappingProcessorOne" class="com.tsgrp.migration.mapping.proc.ApplyMappingProcessor" scope="singleton">
         <property name="mappingModel" ref="MappingModelOne" />
     </bean>
 ```
 
 Verify each of the "MappingModel" beans has the following structure:
-```groovy
+```xml
     <bean id="MappingModelOne" class="com.tsgrp.migration.mapping.MappingModel" scope="singleton">
         <property name="config">
             <bean factory-bean="Configuration" factory-method="subset">
