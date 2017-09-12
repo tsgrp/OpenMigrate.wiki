@@ -1,4 +1,4 @@
-All transformers are used during the mapping process of a migration. They utilize attributes as parameters, each delimited by a `~`. Transformers are formatted like this: @{idNameOfTransformer~param1~param2~...}.
+All transformers are used during the mapping process of a migration. They utilize attributes as parameters, each delimited by a `~`. Transformers are formatted like this: `@{idNameOfTransformer~param1~param2~...}`.
 
 
 Here's an example of attributes using transformers during the mapping of a migration:
