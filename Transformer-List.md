@@ -1,3 +1,24 @@
+All transformers are used during the mapping process of a migration. They utilize attributes as parameters, each delimited by a `~`. Transformers are formatted like this: @{idNameOfTransformer~param1~param2~...}.
+
+
+Here's an example of attributes using transformers during the mapping of a migration:
+```groovy
+...
+  #Example of original attribute om_name: PW-HU001_123456.PDF
+  <attribute-mapping attr="om_ge_id_temp" type="java.lang.String">
+      <value val="@{XSubstringBeforeFirst~om_name~_}" />
+  </attribute-mapping>
+  <attribute-mapping attr="om_ge_id" type="java.lang.String">
+      <value val="@{XSubstringAfterLast~om_ge_id_temp~-}" />
+  </attribute-mapping>
+  #Resulting value for om_ge_id: HU001_123456
+...			
+
+```
+
+Below is a list of all transformers, including an explanation of the transformation, a list of parameters and the expected output.
+
+
 * **AppendTransformer** - appends values from multiple node attributes
 * **DateFormatTransformer** - stringifies a date attribute using a specific date format
 * **FolderPathParserTransfomer** - parses the folder path contained in a node attribute and extracts the folder name at a specific level
