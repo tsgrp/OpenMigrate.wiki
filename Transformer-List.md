@@ -23,8 +23,10 @@ Below is a list of all transformers, including an explanation of the transformat
 * **DateFormatTransformer** - stringifies a date attribute using a specific date format
 * **FolderPathParserTransfomer** - parses the folder path contained in a node attribute and extracts the folder name at a specific level
 * **IfNullTransformer** - investigates the value of a node attribute. If the attribute is null, blank, or missing, use a specified static value instead - otherwise use the value of the node attribute.
+
 `<value val="@{XIfNullTransformer~attributeName~valueAssignedToAttributeIfNull}" />`
 * **IfWithEval** - investigates the value of a node attribute $1 and compares it to another supplied value (an attribute or a hard-coded value) $2. if the evaluation is true, the value of $3 is used, otherwise, the value of $4 is used.
+
 `<value val="@{XIfEvalWith~!om_source_id~01234567890abc~TRUTH~FALLACY}" />`
 
 `<value val="@{XIfEvalWith~!title;.doc~!om_name~!om_name;.;!om_extension~DoesNotMatch}" />` -- (DocTitle.doc evaluated against om_name attr value, if true use om_extension attr value otherwise, use "DoesNotMatch")
@@ -34,19 +36,26 @@ Below is a list of all transformers, including an explanation of the transformat
 * **NormalizeFileNameTransformer** - investigates the value of a node attribute and replaces all invalid filename characters with a specific character. Invalid filename characters are: /\:*?\"<>|
 * **RemoveRepeatingValuesTransformer** - removes values matching a regular expression from a node attribute
 * **RemoveTrailingWhitespaceTransformer** - removes whitespace from the end of a node attribute value
+
 `<value val="@{XRemoveRepeatingValuesTransfomer~attributeName}" />`
 * **ReplaceCharsTransformer** - investigates the value of a node attribute and replaces occurrences of one character with another character (see StringUtils.replaceChars(...))
+
 `<value val="@{XReplaceCharsTransformer~attributeName~charToReplace~newCharValue}" />`
 * **ReplaceTransformer** - investigates a node attribute and replaces all occurrences of a string with a different string
+
 `<value val="@{XReplaceTransformer~attributeName~stringToReplace~newStringValue}" />`
 * **StaticSequenceTransformer** - returns an incremental numeric value represented as a string
 * **SubstringAfterFirstTransformer** - investigates a node attribute and returns a substring after the first occurrence of a particular string 
+
 `<value val="@{XSubstringAfterFirstTransformer~attributeName~stringToSplitBy}" />`
 * **SubstringAfterLastTransformer** - investigates a node attribute and returns a substring after the last occurrence of a particular string
+
 `<value val="@{XSubstringAfterLastTransformer~attributeName~stringToSplitBy}" />`
 * **SubstringBeforeFirstTransformer** - investigates a node attribute and returns a substring before the first occurrence of a particular string
+
 `<value val="@{XSubstringBeforeFirstTransformer~attributeName~stringToSplitBy}" />`
 * **SubstringBeforeLasttTransformer** - investigates a node attribute and returns a substring before the last occurrence of a particular string
+
 `<value val="@{XSubstringAfterLastTransformer~attributeName~stringToSplitBy}" />`
 * **SwitchTransformer** - checks the value of a node attribute based on a series of strings (not regex) - when a match is found, the value assigned to the matching string is returned
 * **ToLowercaseTransformer** - converts a node attribute value to lowercase
