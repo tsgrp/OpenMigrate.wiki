@@ -24,6 +24,9 @@ Below is a list of all transformers, including an explanation of the transformat
 * **FolderPathParserTransfomer** - parses the folder path contained in a node attribute and extracts the folder name at a specific level
 * **IfNullTransformer** - investigates the value of a node attribute. If the attribute is null, blank, or missing, use a specified static value instead - otherwise use the value of the node attribute.
 `<value val="@{XIfNullTransformer~attributeName~valueAssignedToAttributeIfNull}" />`
+* **IfWithEval** - investigates the value of a node attribute $1 and compares it to another supplied value (an attribute or a hard-coded value) $2. if the evaluation is true, the value of $3 is used, otherwise, the value of $4 is used.
+`<value val="@{XIfEvalWith~!om_source_id~01234567890abc~TRUTH~FALLACY}" />`
+`<value val="@{XIfEvalWith~!title;.doc~!om_name~!om_name;.;!om_extension~DoesNotMatch}" />` -- (DocTitle.doc evaluated against om_name attr value, if true use om_extension attr value otherwise, use "DoesNotMatch")
 * **IncrementTransformer** - increments the value in a node attribute - assumes that the node attribute value can be parsed as an integer
 * **LeftTransfomer** - returns x characters from the left of a node attribute
 * **MatchAndSwitchTransformer** - checks the value of a node attribute based on a series of regular expressions - when a match is found, the value assigned to the matching regex is returned
