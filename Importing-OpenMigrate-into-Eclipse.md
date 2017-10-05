@@ -12,7 +12,7 @@ Configuring a project's build path will instruct Eclipse to only import a certai
 
 To configure an OpenMigrate project's Build Path in Eclipse, follow the next steps:
 1. If you are importing a project for the first time, you should be looking at the Java Build Settings menu. If not, right click on the existing project and select the option "Build Path" -> "Configure Build Path".
-2. Select all of the folders that start with the path "modules/" or "web-modules/". Using the `ctrl` button, click on the modules that you would like to keep on this Eclipse project (usually core, plus one or two more).
+2. Select all of the folders that start with the path `modules/` or `web-modules/". Using the `ctrl` button, click on the modules that you would like to keep on this Eclipse project (usually core, plus one or two more).
 3. Right click on the selected modules (all modules that are not desired for this project) and select the option "Remove from Build Path". You should now see only the modules that you require for this project on the Build Path.
 4. Navigate to the libraries tab. Select all jars under this tab (be careful not to select the "JRE System Library [eclipse]" option) and click on the "Remove" button. You should be left with only the JRE system library reference.
 5. Click on the "Add JARs..." button. Navigate down the project to the `modules/core/lib` directory. Select all of the JAR files inside this folder and click on the OK button. Do this for the `lib-test` directory as well.
