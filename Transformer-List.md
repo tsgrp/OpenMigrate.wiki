@@ -65,4 +65,6 @@ Below is a list of all transformers, including an explanation of the transformat
 * **ZeroPadTrasnformer** - Ensures that an attribute is of a certain length by either trimming or padding with zeros. 
 
 `<value val="@{XZeroPadTransformed~attributeName~lengthRequired}" />`
+* **IfWithEvalRepeating** - Performs a similar function as IfWithEval except here the attributes are repeating attributes. $1 will be a node attribute which has repeating values which will be compared to $2 which can be an attribute or a hard coded value. If any of the values in the repeating attribute matches $2, then the value of $3 is used. Otherwise, the value of $4 is used.   
 
+`<value val="@{XIfWithEvalRepeating~!documentCategory~Restricted~R~G}"/>`
