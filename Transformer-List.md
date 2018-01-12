@@ -62,4 +62,7 @@ Below is a list of all transformers, including an explanation of the transformat
 * **ToUppercaseTransformer** - converts a node attribute value to uppercase
 * **TrimTransformer** - trims leading and trailing whitespace from a node attribute value
 * **VersionNumberTransformer** - converts the Documentum repeating version label field to a non-repeating field that contains only the numeric version.
+* **ZeroPadTrasnformer** - Ensures that an attribute is of a certain length by either trimming or padding with zeros. 
+
+`<value val="@{XZeroPadTransformed~attributeName~lengthRequired}" />`
 
