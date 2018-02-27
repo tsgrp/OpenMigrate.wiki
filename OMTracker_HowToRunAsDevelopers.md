@@ -1,43 +1,48 @@
-## Prerequisites
+# Prerequisites
 
-* node > 6.9.0
-* npm > 3
-* @angular/cli > 1.0
+* node >= 8.9.4
+* npm >= 4.0.5
+* @angular/cli >= 1.4.2
 
-## Tips on handling different versions of Node/Npm
+## How to install different versions of Node/Npm on Windows
 
 We recommend using [Nodist](https://github.com/marcelklehr/nodist). It is a natural NodeJS and Npm version manager for windows. It is highly recommended to uninstall all existing NodeJS & Npm before installing Nodist.
 
 ## How to install AngularCLI
 
-After you have node > 6.9.0 and npm > 3, please run `npm install -g @angular/cli` in console.
+After you have node and npm, please run `npm install -g @angular/cli` in console.
 Above command does not just install angular itself, it also install all other Angular related and must-have dependencies such as Webpack and angular compiler.
 
-## Getting Started
+## Installing Dependencies
 
-After checking out the code, remember to first run `npm install` to install all the front end dependencies before any processes.
+After checking out the code, remember to first run `npm install` to install all the dependencies before doing anything.
 
-## Code scaffolding (AngularCLI blueprint)
-
-For example, run `ng generate component component-name` to generate a new component.
-You can also use `ng generate directive|pipe|service|class|module NAMEYOUWANT`.
-
-**Tips**:
-
-You can append `--dry-run` at the end for each command, the console would print out files that will be created by your comment. After you make sure it looks good, you can remove the --dry-run and rerun it. It is the best way to test out your blueprint before apply it.
-
-## Development server
+## How to run the app for local development
 
 Run `npm run start` for a dev server. Electron application window will be opened automatically. The app will also automatically reload if you change any of the source files.
 
-## Application Build
+## How to build the app as a website (war) for Tomcat
 
-Run `npm run build` to build the project. The build artifacts will be stored in the `dist/` directory. It is built via a custom webpack file/process which merges Electron and AngularCLI together.
+Run `npm run build` to build the project. The WAR file (omtracker.war) will be stored in the `dist/` directory.
 
-## Application Packaging
+## How to build the app as an EXE (executable file) for Windows users
 
-Run `npm run package:target` (win/mac/linux) to build binary releases for the specified plattform(s) as an Electron application.
-P.S. Please make sure to run `npm run build` before packaging.
+First run `npm run build` to build the project into the dist folder. Then for Windows, you can run `npm run package:win` to build the exe file. After it's done, you will see a new folder which called "packages", above command will build both 32 and 64 bit version of the application.
+
+For example, you will see a folder called "omtracker-1.1.1-win32-x64" for the 64 bit version. The **WHOLE** folder is a must-have if you want to share this app with others. Please zip up the whole folder when sharing, e.g. omtracker-1.1.1-win32-x64.zip. Inside the folder, you will find a exe file, e.g. omtracker-1.1.1.exe. Simply double click on it, the app will be opened as a Windows application.
+
+If you are seeing errors during the build process. Your laptop might be missing 1) Microsoft .NET Framework and 2) Microsoft Visual C++ since they are needed bindery for building app on Windows. Please contact TSG for more detail.
+
+P.S. Building the app for Mac and Linux users is also supported but it is not tested yet.
+
+# Application Development
+
+## Code scaffolding (AngularCLI blueprint)
+
+Run `ng generate component component-name` to generate a new component.
+You can also use `ng generate directive|pipe|service|class|module NAMEYOUWANT` for other Angular elements.
+
+You can append `--dry-run` at the end for each command, the console would print out files that will be created by your comment. After you make sure it looks good, you can remove the `--dry-run` and run it. It is the best way to test out your blueprint before apply it.
 
 ## Running unit tests
 
