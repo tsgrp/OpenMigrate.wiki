@@ -35,6 +35,12 @@ If you are seeing errors during the build process. Your laptop might be missing 
 
 P.S. Building the app for Mac and Linux users is also supported but it is not tested yet.
 
+## How to access pre build WAR and EXE files
+
+If you do not want to spend time on setting up your environment, you can also get the pre build 1) WAR under the `war` folder, and 2) EXE (zip) under the `release\VERSIONNUMBER\` folder for easy deployment.
+
+P.S. Please keep in mind that pre build files might not include the latest code.
+
 # Application Development
 
 ## Code scaffolding (AngularCLI blueprint)
