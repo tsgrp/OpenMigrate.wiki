@@ -1,3 +1,9 @@
+## Version 1.1.1
+
+* Upgraded dependencies which including angular, angular-material, webpack, etc.
+* Setup angular-material as SharedModule for easy sharing.
+* Clean up overall layout.
+
 ## Version 1.1.0
 
 * Write OM process data into LocalStorage, so app does not lose data when switching pages.
