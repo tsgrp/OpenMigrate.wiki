@@ -5,10 +5,9 @@ It's built by Angular(4) JavaScript framework and wrapped with Electron as a des
 
 ## Supported Platforms
 
-* Application Current version: 1.1.0
-* Desktop App - Windows: 10 & 7 - Both 64 and 32 bit.
-* Desktop App - Mac: Coming soon.
-* Web App - Static HTML/CSS/JS.
+* Application Current version: 1.1.1
+* Desktop Electron App - Windows: 10 & 7 - Both 64 and 32 bit. Mac & Linux: Coming soon.
+* Web App - Static HTML/CSS/JS (Angular).
 
 ## Basic Application Architecture
 
