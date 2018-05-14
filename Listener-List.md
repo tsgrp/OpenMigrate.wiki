@@ -1,6 +1,8 @@
-#Core Listeners
+# Core Listeners
 * **TranslateAttrListener** - This is the rosetta listener you need to configure. This helps you map a particular value to a corresponding value defined in a Rosetta. 
 * **TikaMimeTypeGenerator** - This is a listener that looks at a filepath and figures out the mimetype of the document using Tika. It sets this mimetype on the node.
+* **SkipNode** - Listener which skips the node if the criteria is not met.
+
 # DCTM Source
 * **Audit Loader** - If a client wants to preserve the audit trails from Documentum, this adds the audit trail to the node `DctmAuditLoader`
 
