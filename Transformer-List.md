@@ -68,3 +68,10 @@ Below is a list of all transformers, including an explanation of the transformat
 * **IfWithEvalRepeating** - Performs a similar function as IfWithEval. The only difference is that the attributes are repeating attributes therefore contain more than one value. $1 will be a node attribute which has repeating values which will be compared to $2 which can be an attribute or a hard coded value. If any of the values in the repeating attribute matches $2, then the value of $3 is used. Otherwise, the value of $4 is used.   
 
 `<value val="@{XIfWithEvalRepeating~!documentCategory~Restricted~R~G}"/>`
+
+* **ReplaceFirstTransformer** - This transformer will take in a list of replacement arguments, which define an attribute to look at, a string to search, and a replacement (string or attr). The transformer will replace the first occurrence of the specified string with a replacement string or value of an attribute, for each of the replacement arguments. The transformer takes in an infinite (theoretically) number of arguments, each following this structure: $1.a will be a node attribute with the value we want to evaluate; $1.b the string we are looking to replace; and $1.c the string or attribute we would like to use as a replacemnt. Here are some example configurations: 
+
+`<value val="@{ReplaceFirstTransformer~om_name;tif;tiff}"/>` (Replace "tif" with "tiff")
+`<value val="@{ReplaceFirstTransformer~om_name;tmp;@[om_extension]}"/>` (Replace "tmp" with value of attribute "om_extension")
+`<value val="@{ReplaceFirstTransformer~a_status;WITHDRAWN;@[_FAIL_NODE_]}"/>` (Fail nodes with status "WITHDRAWN". See code for details)
+`<value val="@{ReplaceFirstTransformer~previous_doc_num;oldClientName;newClientName~previous_doc_num;12345;@[batch_id]}"/>` (Replace instances of old client name with new client name, as well as old batch identifier with new batch identifier.)
