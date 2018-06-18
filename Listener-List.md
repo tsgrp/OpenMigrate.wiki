@@ -17,6 +17,9 @@
 
 # FileSystem Target
 
+# OpenContent-Rest Target
+* **OC Picklist Attribute Mapper** - Allows the user to utilize the OC picklist endpoint to set an attributes value on a migration node
+
 # Solr Target
 
 # FileSystem Excel Source
