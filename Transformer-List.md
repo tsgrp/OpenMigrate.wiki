@@ -58,6 +58,8 @@ Below is a list of all transformers, including an explanation of the transformat
 * **SubstringBeforeLasttTransformer** - investigates a node attribute and returns a substring before the last occurrence of a particular string
 
 `<value val="@{XSubstringAfterLastTransformer~attributeName~stringToSplitBy}" />`
+
+* **SubstringStartEnd** - returns a substring between two integers passed in
 * **SwitchTransformer** - checks the value of a node attribute based on a series of strings (not regex) - when a match is found, the value assigned to the matching string is returned
 * **ToLowercaseTransformer** - converts a node attribute value to lowercase
 * **ToUppercaseTransformer** - converts a node attribute value to uppercase
