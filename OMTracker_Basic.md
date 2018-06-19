@@ -24,3 +24,15 @@ It's built by Angular(4) JavaScript framework and wrapped with Electron as a des
 
 OMTracker is part of the main core OM code.
 After you check out the main OM trunk code, you would be able to see a folder called "om-tracker" which contains all source codes for OMTracker.
+
+## PreBuild files SVN Revision Numbers
+
+### EXE (Zip)
+
+* 1.1.1 - SVN Revision #13403
+* 1.0.1 - SVN Revision #13066
+* 1.0.0 - SVN Revision #13066
+
+### WAR
+
+* 1.1.1 - SVN Revision #13403
