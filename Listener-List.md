@@ -5,7 +5,13 @@
 * **DeleteProcessedFile** - Listener that deletes a processed node and can be setup to delete associated children.
 * **MoveFile** - Listener that moves a node to a new location.
 * **NodeTypeFixer** - Listener that "fixes" datatypes that match various patterns (can be setup to fix associated children as well), if possible.
-
+* **HtmlToPdfConverter** - Listener used to convert the content of an HTML file from a given node into a PDF file. This listener will retrieve an HTML file from the node and translate it into its string form, so that we can render the content of the HTML into a PDF readable version of the file. The listener can work on the content of the node, or external content indicated by attribute values on the node.
+```
+boolean useNodeContentForInput: Injected, OPTIONAL. If turned on, the listener will convert the original HTML found on the node's content. Otherwise, it will evaluate the value of {@link originalHtmlFilePathAttr} to retrieve the content from a file path set on the node.
+String inputFilePathAttr: Injected, OPTIONAL. If attribute {@link useNodeContentForInput} is false, this attribute will be used to retrieve the original HTML content. Attribute that holds the ORIGINAL file path to the HTML file.
+boolean useNodeContentForOutput: Injected, OPTIONAL. If turned on, the listener will set the converted PDF on the node's content. Otherwise, it will evaluate the value of {@link convertedPdfFilePathAttr} to place the converted file on the specified file path.
+String outputFilePathAttr: Injected, OPTIONAL. If attribute {@link useNodeContentForOutput} is false, this attribute will be used to determine the file location in which to place the converted PDF content. Attribute containing a full file path where the CONVERTED PDF file will be placed.
+```
 
 # DCTM Source
 * **Audit Loader** - If a client wants to preserve the audit trails from Documentum, this adds the audit trail to the node `DctmAuditLoader`
