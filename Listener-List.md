@@ -4,6 +4,17 @@
 * **SkipNode** - Listener which skips the node if the criteria is not met.
 * **DeleteProcessedFile** - Listener that deletes a processed node and can be setup to delete associated children.
 * **MoveFile** - Listener that moves a node to a new location.
+```
+MoveFile Injectables
+* criteriaAttribute - Optional, Name of attribute to be checked to see if listener should be executed.
+* criteriaRegex - Optional, Regular expression which criteriaAttribute value must match in order for listener to be executed. If this is not set, the query will always be executed.
+* oldLocationExpression - Optional, String expression used to point to the old location of a file.  Can contain tokens which will be resolved by the listener.
+* newLocationExpression - Optional, String expression used to point to the new location of a file.  Can contain tokens which will be resolved by the listener.
+* fileSeparator - Optional, String used to separate directories on filesystem. Defaults to File.separator.
+* transformerFactory - Optional, Transformer factory to be used when resolving tokens.
+* deleteEmptySourceFolder - Optional, If true, when the file is moved, the source folder will be checked to see if it's empty. If so, it will be deleted and recursively check it's parent.
+* associationNames - Optional, This list holds association names that denote the association nodes to which MoveFile should apply.
+```
 * **NodeTypeFixer** - Listener that "fixes" datatypes that match various patterns (can be setup to fix associated children as well), if possible.
 * **HtmlToPdfConverter** - Listener used to convert the content of an HTML file from a given node into a PDF file. This listener will retrieve an HTML file from the node and translate it into its string form, so that we can render the content of the HTML into a PDF readable version of the file. The listener can work on the content of the node, or external content indicated by attribute values on the node.
 ```
