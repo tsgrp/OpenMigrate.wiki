@@ -1,6 +1,8 @@
 Debugging allows you to step through your code as it's running.  It's immensely helpful. For OpenMigrate it works by suspending the execution of the job while it waits to connect to Eclipse. Once connected, it will run like normal and stop at any breakpoints. If disconnected it will finish like normal.
 
-### Configuring Your OpenMigrate Project Job for Debug
+_NOTE: If you haven't already imported your project into Eclipse, please refer to [Importing A Project Into Eclipse](https://github.com/tsgrp/OpenMigrate/wiki/Importing-A-Project-Into-Eclipse)_
+
+## Configuring Your OpenMigrate Project Job for Debug
 To allow remote debuggers, edit your om.bat and make sure that the following line is set on the OM_JAVA_OPTS
 
 ```
