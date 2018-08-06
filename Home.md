@@ -24,7 +24,9 @@ Welcome to the OpenMigrate wiki! To view demos and download the OpenMigrate sour
 # Developer Resources
 [[Installing OpenMigrate in Alfresco as Embedded Subsystem]]
 
-[[Importing OpenMigrate into Eclipse]]
+[[Importing A Project Into Eclipse]]
+
+[[Importing OpenMigrate into Eclipse]] - Can get rid of
 
 [[Configuring Debug for OpenMigrate in Eclipse]]
 
