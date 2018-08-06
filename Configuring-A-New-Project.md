@@ -1,0 +1,1 @@
+*** Placeholder for how to configure a project for the gradle build process
