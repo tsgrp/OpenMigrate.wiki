@@ -1,4 +1,4 @@
-Welcome to the OpenMigrate wiki! To view demos and download the OpenMigrate source, visit [OpenMigrate on TSG's website](http://www.tsgrp.com/Open_Source/OpenMigrate/open-migrate.jsp).
+Welcome to the OpenMigrate wiki! To view demos, visit [OpenMigrate on TSG's website](http://www.tsgrp.com/Open_Source/OpenMigrate/open-migrate.jsp).
 
 # User Manual
 [[Hardware and Software Requirements]]
