@@ -5,7 +5,11 @@ Welcome to the OpenMigrate wiki! To view demos and download the OpenMigrate sour
 
 [[Installing OpenMigrate]]
 
-[[Building OpenMigrate]]
+[[Building OpenMigrate]] - Can get rid of
+
+[[Building OpenMigrate with Gradle]]
+
+[[Configuring A New Project]]
 
 [[Configuring OpenMigrate]]
 
@@ -20,7 +24,11 @@ Welcome to the OpenMigrate wiki! To view demos and download the OpenMigrate sour
 # Developer Resources
 [[Installing OpenMigrate in Alfresco as Embedded Subsystem]]
 
-[[Configuring Your IDE to Run/Debug OpenMigrate]]
+[[Importing OpenMigrate into Eclipse]]
+
+[[Configuring Debug for OpenMigrate in Eclipse]]
+
+[[Configuring Your IDE to Run/Debug OpenMigrate]] - Can get rid of
 
 [[Transformer List]]
 
