@@ -28,7 +28,13 @@ Upon successful completion of the build, a deployments folder will be created wi
 
 ## Environment/Module Specific Build Instructions:
 
-For projects that use any of the following modules as a required dependency, be sure to follow the corresponding build instructions in order to ensure a proper build:
+For projects that use any of the following modules as a required dependency, be sure to follow the corresponding build instructions in order to ensure a proper build (either method works):
+
+### Command-Line Property Change
+
+1. Use the format -P{propertyName}={propertyValue} (Ex. `gradle clean build -PalfrescoVersion=5.1`
+
+### Build Properties File
 
 1. Create a build-{yourComputerName}.properties file
 
