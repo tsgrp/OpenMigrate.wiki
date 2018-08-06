@@ -7,7 +7,7 @@ Welcome to the OpenMigrate wiki! To view demos and download the OpenMigrate sour
 
 [[Building OpenMigrate]] - Can get rid of
 
-[[Building OpenMigrate with Gradle]]
+[[Building OpenMigrate With Gradle]]
 
 [[Configuring A New Project]]
 
@@ -28,7 +28,7 @@ Welcome to the OpenMigrate wiki! To view demos and download the OpenMigrate sour
 
 [[Importing OpenMigrate into Eclipse]] - Can get rid of
 
-[[Configuring Debug for OpenMigrate in Eclipse]]
+[[Configuring Debug For OpenMigrate In Eclipse]]
 
 [[Configuring Your IDE to Run/Debug OpenMigrate]] - Can get rid of
 
