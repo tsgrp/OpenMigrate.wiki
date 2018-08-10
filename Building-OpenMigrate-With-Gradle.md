@@ -12,7 +12,7 @@ In order to build OM_HOME, open a command prompt from the root folder of your cl
 
     gradle clean build
 
-Upon successful completion of the build, a 'build/DIST' folder will be created within the client configuration folder. 
+Upon successful completion of the build, a '/DIST' folder will be created within the client configuration folder. 
 
 Congrats! You are now the proud owner of a brand new OM_HOME!
 
@@ -20,9 +20,9 @@ Congrats! You are now the proud owner of a brand new OM_HOME!
 
 Once OpenMigrate is ready to be deployed, one can use gradle to package OM_HOME and the client's job config folder(s) in to its own directory. 
 
-In order to package OpenMigrate run the following command:
+In order to package OpenMigrate into a zip for deployment run the following command:
 
-    gradle clean packageOM
+    gradle clean dist
 
 Upon successful completion of the build, a deployments folder will be created within the client project folder. The deployments folder should contain a zip of your DIST folder (OM_HOME) and your client job configs. The naming convention behind this is `build-{currentDirectorySvnREV}-{YYYY_MM_dd}`. This is everything you will need to run a migration, so once built, it can easily be deployed to wherever your heart (or Project Manager) desires.
 
