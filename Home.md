@@ -5,7 +5,7 @@ Welcome to the OpenMigrate wiki! To view demos, visit [OpenMigrate on TSG's webs
 
 [[Installing OpenMigrate]]
 
-[[Building OpenMigrate]] - Can get rid of
+LEGACY ANT - [[Building OpenMigrate]]
 
 [[Building OpenMigrate With Gradle]]
 
@@ -26,11 +26,11 @@ Welcome to the OpenMigrate wiki! To view demos, visit [OpenMigrate on TSG's webs
 
 [[Importing A Project Into Eclipse]]
 
-[[Importing OpenMigrate into Eclipse]] - Can get rid of
+LEGACY ANT - [[Importing OpenMigrate into Eclipse]]
 
 [[Configuring Debug For OpenMigrate In Eclipse]]
 
-[[Configuring Your IDE to Run/Debug OpenMigrate]] - Can get rid of
+LEGACY ANT - [[Configuring Your IDE to Run/Debug OpenMigrate]]
 
 [[Transformer List]]
 
