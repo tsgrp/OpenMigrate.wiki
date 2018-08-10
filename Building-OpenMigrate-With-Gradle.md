@@ -26,6 +26,12 @@ In order to package OpenMigrate into a zip for deployment run the following comm
 
 Upon successful completion of the build, a deployments folder will be created within the client project folder. The deployments folder should contain a zip of your DIST folder (OM_HOME) and your client job configs. The naming convention behind this is `build-{currentDirectorySvnREV}-{YYYY_MM_dd}`. This is everything you will need to run a migration, so once built, it can easily be deployed to wherever your heart (or Project Manager) desires.
 
+## All Available Gradle Tasks:
+    build- Creates the DIST directory
+    clean- Cleans all submodules and the DIST directory
+    deploy- Deploys the DIST folder to a specified directory
+    dist- Packages the DIST folder and the project configs into a zip
+
 ## Environment/Module Specific Build Instructions:
 
 For projects that use any of the following modules as a required dependency, be sure to follow the corresponding build instructions in order to ensure a proper build (either method works):
