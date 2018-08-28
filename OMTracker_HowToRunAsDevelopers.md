@@ -41,6 +41,10 @@ If you do not want to spend time on setting up your environment, you can also ge
 
 P.S. Please keep in mind that pre build files might not include the latest code.
 
+## How to connect the tracker when running on a remote server (not as a WAR)
+
+Add this environment variable: OM_TRACKER_REMOTE_ENABLED=true and then you should be able run the OM Tracker EXE from a different machine than where OM is running and connect remotely.
+
 # Application Development
 
 ## Code scaffolding (AngularCLI blueprint)
