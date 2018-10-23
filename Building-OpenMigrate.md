@@ -15,7 +15,7 @@
 ├──────────...etc               # various other modules  
 ├──────projects              # 
 ├──────────clients              # client specific projects
-├──────────sampes               # good starting points for getting started with OM
+├──────────samples               # good starting points for getting started with OM
 ```
 
 
