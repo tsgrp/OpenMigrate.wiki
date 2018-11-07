@@ -33,6 +33,8 @@ String outputFilePathAttr: Injected, OPTIONAL. If attribute {@link useNodeConten
 
 # AlfrescoCMIS Target
 * **Audit Creator** - If audit trail exist as an attribute on the node, this adds the audit trail to the target node and migrates it in.`AlfrescoAuditCreator`
+* **Redaction Listener** - Listener which redacts terms from PDF documents based on the injected lists of terms or document properties.`RedactionListener`
+
 
 # FileSystem Source
 
