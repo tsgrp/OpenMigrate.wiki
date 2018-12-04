@@ -6,14 +6,7 @@ We can use "org.apache.commons.dbcp2.BasicDataSource" This allows us to set the 
 
 ## Example:
 
-  <bean id="DataSource" class="org.apache.commons.dbcp2.BasicDataSource" scope="singleton">`
-       <property name="driverClassName" value="${sql.driverClassName}" />
-       <property name="url" value="${sql.url}" />
-       <property name="username" value="${sql.username}" />
-       <property name="password" value="${sql.password}" />
-       <property name="maxTotal" value="35" />
-
-   </bean>
+  Look at the sample project "sample-alfresco-to-fs-PUMA" to find the bean example
 
 ## Dependencies:
 The dbcp2 and pooling jars for this bean is committed to the core module. 
