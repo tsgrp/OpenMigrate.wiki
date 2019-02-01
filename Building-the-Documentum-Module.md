@@ -9,7 +9,9 @@ If Documentum is your source AND your target, you may need to do some research t
 
 ### Configuring OpenMigrate to Build with a Specific DFC Version ###
 Add the following to your build.properties in your OM project:
+
 `dfcVersion=16.4`
+
 The following DFC versions are currently available for the build:
 *6.0SP1
 *6.5SP3
