@@ -9,6 +9,10 @@ LEGACY ANT - [[Building OpenMigrate]]
 
 [[Building OpenMigrate With Gradle]]
 
+[[Building the Documentum Module]]
+
+[[Building the Alfresco CMIS Module]]
+
 [[Configuring A New Project]]
 
 [[Configuring OpenMigrate]]
