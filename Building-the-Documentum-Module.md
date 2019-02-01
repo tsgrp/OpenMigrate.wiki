@@ -13,12 +13,12 @@ Add the following to your build.properties in your OM project:
 `dfcVersion=16.4`
 
 The following DFC versions are currently available for the build:
-*6.0SP1
-*6.5SP3
-*6.6
-*6.7SP2
-*7.0
-*7.1
-*7.2
-*7.3
-*16.4
+* 6.0SP1
+* 6.5SP3
+* 6.6
+* 6.7SP2
+* 7.0
+* 7.1
+* 7.2
+* 7.3
+* 16.4
