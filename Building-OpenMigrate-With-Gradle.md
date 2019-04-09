@@ -48,10 +48,17 @@ For projects that use any of the following modules as a required dependency, be 
 
 3. Configure your `distDirectory` property if you want to deploy the created DIST folder onto your filesystem somewhere
 
+### Building with a Java 6
+
+Sometimes we find it necessary to build OpenMigrate for Java 6. We currently have our build gradle using source and target compatibility set to 1.6, which will force Gradle to attempt to compile the code using Java 1.6 syntax and also output a jar as being built with Java 1.6. It's good to note here that this doesn't require your system to be running Java 6 (Gradle actually requires 1.7 + to run). 
+
+Gradle is mostly good at running this backwards compatibility build process, however it is not a catchall - some syntax not available for use in 1.6 can be let through causing issues later down the line. In order to ensure a build is truly 1.6 compatible there is an extra property that can be set in you build-{youComputerName}.properties file that will force strict compilation against 1.6 syntax. The property is javaBootClassPath and it needs to point to the Java 1.6 RT.jar, typically found at jdk1.6/jre/rt.jar. This property doesn't have a default and only needs to be set during the build process to ensure 1.6 compatibility.
+
 ***Full list of properties available for configuration below, with their defaulted values***
 ```
 * dfcVersion - 7.1
 * alfrescoLegacyVersion - 4.2.3.1
 * alfrescoVersion - 5.1
 * alfrescoHome - C:/Alfresco/5.1.2
+* javaBootClassPath - No Default
 ```
