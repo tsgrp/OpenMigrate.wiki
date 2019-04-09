@@ -32,6 +32,11 @@ Upon successful completion of the build, a deployments folder will be created wi
     deploy- Deploys the DIST folder to a specified directory
     dist- Packages the DIST folder and the project configs into a zip
 
+## OpenMigrate Javadocs Project
+The OpenMigrate javadocs project, located at `code/projects/other/javadocs`, can be utilized as an example of how to build all of the tsg modules in one place. For this reason it is used for the nightly Jenkins build (against Java 1.6) to ensure compatibility across the entire trunk product (all modules located under `/code/modules/tsg`. One of the reasons we want to mention this module is that anytime a module is added or removed we should be updating this project appropriately to account for the changes. Ie, updating the settings.gradle and the build.gradle (refer to [Configuring A New Project](https://github.com/tsgrp/OpenMigrate/wiki/Configuring-A-New-Project) for reference on how those get updated.)
+
+
+
 ## Environment/Module Specific Build Instructions:
 
 For projects that use any of the following modules as a required dependency, be sure to follow the corresponding build instructions in order to ensure a proper build (either method works):
