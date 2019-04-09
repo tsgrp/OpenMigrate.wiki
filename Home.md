@@ -30,7 +30,7 @@ LEGACY ANT - [[Building OpenMigrate]]
 
 [[Importing A Project Into Eclipse]]
 
-[[Module-Development---Maven-Dependencies]]
+[[Module-Development-Maven-Dependencies]]
 
 LEGACY ANT - [[Importing OpenMigrate into Eclipse]]
 
