@@ -3,7 +3,7 @@ Debugging allows you to step through your code as it's running.  It's immensely 
 _NOTE: If you haven't already imported your project into Eclipse, please refer to [Importing A Project Into Eclipse](https://github.com/tsgrp/OpenMigrate/wiki/Importing-A-Project-Into-Eclipse)_
 
 ## Configuring Your OpenMigrate Project Job for Debug
-To allow remote debuggers, edit your setenv-{yourComputerName}.bat and make sure that the following lines are added.
+To allow remote debuggers, edit your `setenv-{yourComputerName}.bat` and make sure that the following lines are added.
 
 ```
 rem Set these properties for debugging purposes
