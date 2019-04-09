@@ -3,13 +3,17 @@ Debugging allows you to step through your code as it's running.  It's immensely 
 _NOTE: If you haven't already imported your project into Eclipse, please refer to [Importing A Project Into Eclipse](https://github.com/tsgrp/OpenMigrate/wiki/Importing-A-Project-Into-Eclipse)_
 
 ## Configuring Your OpenMigrate Project Job for Debug
-To allow remote debuggers, edit your om.bat and make sure that the following line is set on the OM_JAVA_OPTS
+To allow remote debuggers, edit your setenv-{yourComputerName}.bat and make sure that the following lines are added.
 
 ```
--Xdebug -Xrunjdwp:transport=dt_socket,address=8998,server=y,suspend=y
+rem Set these properties for debugging purposes
+set OM_DEBUGGER_ENABLED=true
+echo Set OM_DEBUGGER_ENABLED=%OM_DEBUGGER_ENABLED%.
+set OM_DEBUGGER_PORT=8998
+echo Set OM_DEBUGGER_PORT=%OM_DEBUGGER_PORT%.
 ```
 
-*** Note, the above line is typically already present in the bat file preceeded by 'rem' which is a batch script way of commenting out a line
+*** Note, the port is set to a default of 8998 but it can be changed to whatever port works best.
 
 ## Configuring Eclipse to Debug
 
