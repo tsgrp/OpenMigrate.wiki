@@ -1,4 +1,4 @@
-_Note - this is for legacy OpenMigrate projects that do not use Gradle. To see how to build Gradle projects, see the wiki page Building OpenMigrate_
+_Note - this is for legacy OpenMigrate projects that do not use Gradle. To see how to build Gradle projects, see the wiki page [[Building OpenMigrate]]_
 
 **Requirements:**
 
