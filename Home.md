@@ -5,9 +5,9 @@ Welcome to the OpenMigrate wiki! To view demos, visit [OpenMigrate on TSG's webs
 
 [[Installing OpenMigrate]]
 
-LEGACY ANT - [[Building OpenMigrate]]
+[[Building OpenMigrate]]
 
-[[Building OpenMigrate With Gradle]]
+LEGACY ANT - [[Building OpenMigrate with Ant]]
 
 [[Building the Documentum Module]]
 
