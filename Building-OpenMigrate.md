@@ -1,4 +1,4 @@
-_Note - this is for the modern Gradle OpenMigrate Build. For legacy OpenMigrate projects, see the Building OpenMigrate with Ant wiki page_
+_Note - this is for the modern Gradle OpenMigrate Build. For legacy OpenMigrate projects, see the [[Building OpenMigrate with Ant]] wiki page_
 
 # OpenMigrate Gradle Build Guide
 
