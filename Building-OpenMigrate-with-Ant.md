@@ -1,3 +1,5 @@
+_Note - this is for legacy OpenMigrate projects that do not use Gradle. To see how to build Gradle projects, see the wiki page Building OpenMigrate_
+
 **Requirements:**
 
 1. Ant (version 1.8.2 or above)
