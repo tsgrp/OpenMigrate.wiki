@@ -7,8 +7,6 @@ Welcome to the OpenMigrate wiki! To view demos, visit [OpenMigrate on TSG's webs
 
 [[Building OpenMigrate]]
 
-LEGACY ANT - [[Building OpenMigrate with Ant]]
-
 [[Building the Documentum Module]]
 
 [[Building the Alfresco CMIS Module]]
@@ -32,15 +30,18 @@ LEGACY ANT - [[Building OpenMigrate with Ant]]
 
 [[Module-Development-Maven-Dependencies]]
 
-LEGACY ANT - [[Importing OpenMigrate into Eclipse]]
-
 [[Configuring Debug For OpenMigrate In Eclipse]]
-
-LEGACY ANT - [[Configuring Your IDE to Run/Debug OpenMigrate]]
 
 [[Transformer List]]
 
 [[Listener List]]
+
+# Legacy ANT Resources
+[[Building OpenMigrate with Ant]]
+
+[[Importing OpenMigrate into Eclipse with ANT]]
+
+[[Configuring Your IDE to Run/Debug OpenMigrate with ANT]]
 
 # OMTracker Resources
 [[OMTracker_Basic]]
