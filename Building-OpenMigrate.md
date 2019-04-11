@@ -1,3 +1,5 @@
+_Note - this is for the modern Gradle OpenMigrate Build. For legacy OpenMigrate projects, see the Building OpenMigrate with Ant wiki page_
+
 # OpenMigrate Gradle Build Guide
 
 OpenMigrate is built using the Gradle build automation tool. This guide assumes that the reader has the most current version of Gradle installed on their machine. If this is not the case, be sure to download Gradle from their website (http://gradle.org). 
