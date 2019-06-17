@@ -46,3 +46,6 @@ String outputFilePathAttr: Injected, OPTIONAL. If attribute {@link useNodeConten
 # Solr Target
 
 # FileSystem Excel Source
+
+# FileNet
+* **FileNetDirectContentLoader** - Listener extracts and reads content from a FileNet-based location. It can extract single files from a .dat file, or migrate individual pieces of content. Will also stitch multi-page content together into a PDF if it is configured to do so.
