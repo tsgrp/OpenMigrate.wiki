@@ -2,7 +2,7 @@
 
 As a part of the refactor that brought OpenMigrate into the Gradle build process we wanted to remove jars from being stored directly in our SVN repo and allow for them to be pulled in via Maven Central / Nexus, which are nothing but repositories full of jars that Gradle can pull from and then cache for future usage. Going forward every module should be utilizing dependencies in this way and there should no longer be jars stored in our SVN repo. 
 
-Each module has a `build.gradle` and apart of this is a section called dependencies. This is where we define the projects we depend on as well as the jars that we want to pull from Maven. The structure for how you define a particular jar dependency is as follows in the given example.
+Each module has a `build.gradle` and a part of this is a section called dependencies. This is where we define the projects we depend on as well as the jars that we want to pull from Maven. The structure for how you define a particular jar dependency is as follows in the given example.
 
 Ex. `extMavenDeps group: 'org.apache.commons', name: 'commons-lang3', version: '3.5'`
 
