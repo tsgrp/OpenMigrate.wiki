@@ -28,6 +28,8 @@ Welcome to the OpenMigrate wiki! To view demos, visit [OpenMigrate on TSG's webs
 
 [[Importing A Project Into Eclipse]]
 
+[[Comment and Injection: OM Best Practices]]
+
 [[Module-Development-Maven-Dependencies]]
 
 [[Configuring Debug For OpenMigrate In Eclipse]]
