@@ -41,6 +41,8 @@ String outputFilePathAttr: Injected, OPTIONAL. If attribute {@link useNodeConten
 # FileSystem Target
 
 # OpenContent-Rest Target
+* **GetAuditEventListener** - Fetches audits from OpenContent for a document using a REST API endpoint.
+* **CreateAuditEventListener** - Creates an audit from OpenContent for a document using a REST API endpoint.
 * **OCPicklistAttributeMapper** - Allows the user to utilize the OC picklist endpoint to set an attributes value on a migration node
 
 # Solr Target
@@ -49,3 +51,6 @@ String outputFilePathAttr: Injected, OPTIONAL. If attribute {@link useNodeConten
 
 # FileNet
 * **FileNetDirectContentLoader** - Listener extracts and reads content from a FileNet-based location. It can extract single files from a .dat file, or migrate individual pieces of content. Will also stitch multi-page content together into a PDF if it is configured to do so.
+
+# Elasticsearch
+* **NodeWriterElasticsearch** - Writers node properties onto Elasticsearch. Primary key is configurable and content can be indexed as well.
