@@ -45,7 +45,8 @@ String outputFilePathAttr: Injected, OPTIONAL. If attribute {@link useNodeConten
 * **CreateAuditEventListener** - Creates an audit from OpenContent for a document using a REST API endpoint.
 * **OCPicklistAttributeMapper** - Allows the user to utilize the OC picklist endpoint to set an attributes value on a migration node
 
-# Solr Target
+# Solr Pipeline
+* **QueryForAclObjectsUsingSolr** - Adds two extra properties to the pipeline: a map of ACL objects, and a map of security type conditions. This is an optional listener for migrations into the HBase target.
 
 # FileSystem Excel Source
 
