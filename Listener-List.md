@@ -3,7 +3,7 @@
 * **TikaMimeTypeGenerator** - This is a listener that looks at a filepath and figures out the mimetype of the document using Tika. It sets this mimetype on the node.
 * **SkipNode** - Listener which skips the node if the criteria is not met.
 * **DeleteProcessedFile** - Listener that deletes a processed node and can be setup to delete associated children.
-* **SourceConvertContentToPDFListener** * - Converts the node's content to the PDF format using the ImageAssembler#imagesToPdf and sets the new content, name, extension and mimetype on the node.
+* **SourceConvertContentToPDFListener** - Converts the node's content to the PDF format using the ImageAssembler#imagesToPdf and sets the new content, name, extension and mimetype on the node.
 * **MoveFile** - Listener that moves a node to a new location.
 ```
 MoveFile Injectables
