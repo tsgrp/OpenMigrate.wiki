@@ -24,6 +24,17 @@ String inputFilePathAttr: Injected, OPTIONAL. If attribute {@link useNodeContent
 boolean useNodeContentForOutput: Injected, OPTIONAL. If turned on, the listener will set the converted PDF on the node's content. Otherwise, it will evaluate the value of {@link convertedPdfFilePathAttr} to place the converted file on the specified file path.
 String outputFilePathAttr: Injected, OPTIONAL. If attribute {@link useNodeContentForOutput} is false, this attribute will be used to determine the file location in which to place the converted PDF content. Attribute containing a full file path where the CONVERTED PDF file will be placed.
 ```
+* **SplitPDFListener** - Listener used to split the PDF content of a node being migrated based on configured attributes and then made to be the node's primary content or be made into a secondary child node.
+```
+SplitPDFListener Injectables
+* criteriaAttribute - Optional, Name of attribute to be checked to see if listener should be executed.
+* criteriaRegex - Optional, Regular expression which criteriaAttribute value must match in order for listener to be executed. If this is not set, the query will always be executed.
+* String startPageAttribute: Injected, REQUIRED. Name of attribute to be pulled from the node that contains the value that tells the listener the start page to split on.
+* String endPageAttribute: Injected, OPTIONAL. Name of attribute to be pulled from the node that contains the value that tells the listener the end page to split on.
+* boolean shouldDefaultEndPageIfBlank: Injected, OPTIONAL. Boolean that tells the listener whether or not to default the end of the PDF for the end page if one isn't specified.
+* String splitChildType: Injected, OPTIONAL. Specified content type to be set on the newly created split PDF (if creating a child node).
+* String splitPdfAssociationName: Injected, OPTIONAL. The name of the association the primary PDF and the child split PDF share (if creating a child node).
+```
 
 # DCTM Source
 * **Audit Loader** - If a client wants to preserve the audit trails from Documentum, this adds the audit trail to the node `DctmAuditLoader`
