@@ -35,6 +35,12 @@ SplitPDFListener Injectables
 * String splitChildType: Injected, OPTIONAL. Specified content type to be set on the newly created split PDF (if creating a child node).
 * String splitPdfAssociationName: Injected, OPTIONAL. The name of the association the primary PDF and the child split PDF share (if creating a child node).
 ```
+* **UpdateGlobalMigrationStatListener** - Listener that updates any additional global migration statistics stored on the Migration Log - allows you to track running totals across an entire migration.
+```
+UpdateGlobalMigrationStatListener injectables
+* migrationLog: Injected, REQUIRED, a reference to the migration log.
+* Map<String, String> nodeAttrsToGlobalProps: Injected, REQUIRED, a map of node attribute names to the name of the global prop they should be added to.
+```
 
 # DCTM Source
 * **Audit Loader** - If a client wants to preserve the audit trails from Documentum, this adds the audit trail to the node `DctmAuditLoader`
