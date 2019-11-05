@@ -1,4 +1,7 @@
 # Core Listeners
+* **LoadXMLMetadata** - Source listener which loads metadata from an XML file based on injected XPath values.
+* **NodeContentFileReader** - Based on a configured attribute name(s), load content into the given node from a file location specified in the given Node Attribute (default is "om_full_file_path").  Can be used as a post-export listener on the Source side or a pre-import listener on the Target side.
+* **NodeContentFileReaderP8** - A source listener that loads content from a P8 content store onto the node.
 * **TranslateAttrListener** - This is the rosetta listener you need to configure. This helps you map a particular value to a corresponding value defined in a Rosetta. 
 * **TikaMimeTypeGenerator** - This is a listener that looks at a filepath and figures out the mimetype of the document using Tika. It sets this mimetype on the node.
 * **SkipNode** - Listener which skips the node if the criteria is not met.
@@ -48,6 +51,7 @@ UpdateGlobalMigrationStatListener injectables
 # DCTM Target
 
 # AlfrescoCMIS Source
+* **AlfrescoAddRenditionListener** - Queries Alfresco with the node's ID to get it's tsg:rendition and adds a new Migration Node for the rendition.
 
 # AlfrescoCMIS Target
 * **Audit Creator** - If audit trail exist as an attribute on the node, this adds the audit trail to the target node and migrates it in.`AlfrescoAuditCreator`
@@ -73,3 +77,6 @@ UpdateGlobalMigrationStatListener injectables
 
 # Elasticsearch
 * **NodeWriterElasticsearch** - Writers node properties onto Elasticsearch. Primary key is configurable and content can be indexed as well.
+
+# Azure
+* **ContentFileWriterAzure** - Uploads the node's content to Azure.
