@@ -1,12 +1,14 @@
 # Core Listeners
-* **LoadXMLMetadata** - Source listener which loads metadata from an XML file based on injected XPath values.
-* **NodeContentFileReader** - Based on a configured attribute name(s), load content into the given node from a file location specified in the given Node Attribute (default is "om_full_file_path").  Can be used as a post-export listener on the Source side or a pre-import listener on the Target side.
-* **NodeContentFileReaderP8** - A source listener that loads content from a P8 content store onto the node.
-* **TranslateAttrListener** - This is the rosetta listener you need to configure. This helps you map a particular value to a corresponding value defined in a Rosetta. 
-* **TikaMimeTypeGenerator** - This is a listener that looks at a filepath and figures out the mimetype of the document using Tika. It sets this mimetype on the node.
-* **SkipNode** - Listener which skips the node if the criteria is not met.
-* **DeleteProcessedFile** - Listener that deletes a processed node and can be setup to delete associated children.
 * **ConvertContentToPDFListener** - Converts the node's content to the PDF format using the ImageAssembler#imagesToPdf and sets the new content, name, extension and mimetype on the node.
+* **DeleteProcessedFile** - Listener that deletes a processed node and can be setup to delete associated children.
+* **HtmlToPdfConverter** - Listener used to convert the content of an HTML file from a given node into a PDF file. This listener will retrieve an HTML file from the node and translate it into its string form, so that we can render the content of the HTML into a PDF readable version of the file. The listener can work on the content of the node, or external content indicated by attribute values on the node.
+```
+boolean useNodeContentForInput: Injected, OPTIONAL. If turned on, the listener will convert the original HTML found on the node's content. Otherwise, it will evaluate the value of {@link originalHtmlFilePathAttr} to retrieve the content from a file path set on the node.
+String inputFilePathAttr: Injected, OPTIONAL. If attribute {@link useNodeContentForInput} is false, this attribute will be used to retrieve the original HTML content. Attribute that holds the ORIGINAL file path to the HTML file.
+boolean useNodeContentForOutput: Injected, OPTIONAL. If turned on, the listener will set the converted PDF on the node's content. Otherwise, it will evaluate the value of {@link convertedPdfFilePathAttr} to place the converted file on the specified file path.
+String outputFilePathAttr: Injected, OPTIONAL. If attribute {@link useNodeContentForOutput} is false, this attribute will be used to determine the file location in which to place the converted PDF content. Attribute containing a full file path where the CONVERTED PDF file will be placed.
+```
+* **LoadXMLMetadata** - Source listener which loads metadata from an XML file based on injected XPath values.
 * **MoveFile** - Listener that moves a node to a new location.
 ```
 MoveFile Injectables
@@ -19,14 +21,10 @@ MoveFile Injectables
 * deleteEmptySourceFolder - Optional, If true, when the file is moved, the source folder will be checked to see if it's empty. If so, it will be deleted and recursively check it's parent.
 * associationNames - Optional, This list holds association names that denote the association nodes to which MoveFile should apply.
 ```
+* **NodeContentFileReader** - Based on a configured attribute name(s), load content into the given node from a file location specified in the given Node Attribute (default is "om_full_file_path").  Can be used as a post-export listener on the Source side or a pre-import listener on the Target side.
+* **NodeContentFileReaderP8** - A source listener that loads content from a P8 content store onto the node.
 * **NodeTypeFixer** - Listener that "fixes" datatypes that match various patterns (can be setup to fix associated children as well), if possible.
-* **HtmlToPdfConverter** - Listener used to convert the content of an HTML file from a given node into a PDF file. This listener will retrieve an HTML file from the node and translate it into its string form, so that we can render the content of the HTML into a PDF readable version of the file. The listener can work on the content of the node, or external content indicated by attribute values on the node.
-```
-boolean useNodeContentForInput: Injected, OPTIONAL. If turned on, the listener will convert the original HTML found on the node's content. Otherwise, it will evaluate the value of {@link originalHtmlFilePathAttr} to retrieve the content from a file path set on the node.
-String inputFilePathAttr: Injected, OPTIONAL. If attribute {@link useNodeContentForInput} is false, this attribute will be used to retrieve the original HTML content. Attribute that holds the ORIGINAL file path to the HTML file.
-boolean useNodeContentForOutput: Injected, OPTIONAL. If turned on, the listener will set the converted PDF on the node's content. Otherwise, it will evaluate the value of {@link convertedPdfFilePathAttr} to place the converted file on the specified file path.
-String outputFilePathAttr: Injected, OPTIONAL. If attribute {@link useNodeContentForOutput} is false, this attribute will be used to determine the file location in which to place the converted PDF content. Attribute containing a full file path where the CONVERTED PDF file will be placed.
-```
+* **SkipNode** - Listener which skips the node if the criteria is not met.
 * **SplitPDFListener** - Listener used to split the PDF content of a node being migrated based on configured attributes and then made to be the node's primary content or be made into a secondary child node.
 ```
 SplitPDFListener Injectables
@@ -38,6 +36,8 @@ SplitPDFListener Injectables
 * String splitChildType: Injected, OPTIONAL. Specified content type to be set on the newly created split PDF (if creating a child node).
 * String splitPdfAssociationName: Injected, OPTIONAL. The name of the association the primary PDF and the child split PDF share (if creating a child node).
 ```
+* **TikaMimeTypeGenerator** - This is a listener that looks at a filepath and figures out the mimetype of the document using Tika. It sets this mimetype on the node.
+* **TranslateAttrListener** - This is the rosetta listener you need to configure. This helps you map a particular value to a corresponding value defined in a Rosetta. 
 * **UpdateGlobalMigrationStatListener** - Listener that updates any additional global migration statistics stored on the Migration Log - allows you to track running totals across an entire migration.
 ```
 UpdateGlobalMigrationStatListener injectables
