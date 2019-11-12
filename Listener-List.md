@@ -80,3 +80,6 @@ UpdateGlobalMigrationStatListener injectables
 
 # Azure
 * **ContentFileWriterAzure** - Uploads the node's content to Azure.
+
+# HBase
+* **UpdateRelationListener - Updates a relation property (P:rel_hpi_folder_note_ss) for a row in hbase. Gets the existing property and adds the node's objectId to the repeating attribute. If the node has associated nodes the listener also adds the objectId of each associated node to the repeating attribute.
