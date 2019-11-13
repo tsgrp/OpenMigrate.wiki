@@ -63,7 +63,7 @@ After you check out the main OM trunk code, you would be able to see a folder ca
 ## Configuring the OMTracker to run with your project
 
 * Run the omtracker-<version>.exe program
-* Open the Settings tab ad modify the following properties
+* Open the Settings tab and modify the following properties
     * `Main OM Endpoint`: If using the OMTracker remotely, use the Jolokia API example and fill in your OM server/port number from your om.sh/om.bat
     * `Dashboard Endpoint`: If using the OMTracker remotely, use the Jolokia API example
     * `Memory Usage Endpoint`: If using the OMTracker remotely, use the Jolokia API example
