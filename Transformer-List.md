@@ -21,7 +21,7 @@ Below is a list of all transformers, including an explanation of the transformat
 
 * **AppendTransformer** - appends values from multiple node attributes
 * **CharsFromBeginning** - returns a substring of given characters from the beginning of a string to the number specified. If the attribute contains a list of string values, it will replace each item with the substring produced.
-* **CharsFromEnd** - returns a substring of given characters from the end of a string to the number specified. If the attribute contains a list of string values, it will replace each item with the substring produced.
+* **CharsFromEnd** - returns a substring of characters from the right end of a string to the number specified, by default. Else if "left" is passed in as an additional argument, that substring is trimmed from the end of the attribute value and what's returned is the remaining left portion of the string. If the attribute contains a list of string values, it will replace each item with the substring produced.
 * **DateFormatTransformer** - stringifies a date attribute using a specific date format
 * **FolderPathParserTransfomer** - parses the folder path contained in a node attribute and extracts the folder name at a specific level
 * **IfNullTransformer** - investigates the value of a node attribute. If the attribute is null, blank, or missing, use a specified static value instead - otherwise use the value of the node attribute.
