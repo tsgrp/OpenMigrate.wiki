@@ -78,3 +78,10 @@ Refer to the appropriate page below for documentation on each specific target.
 
 * [[Solr Target Configuration]]
 
+### Encrypting property values
+If any of your property values contain sensitive information you have the option to encrypt them using this page [Encrypting-a-value](https://github.com/tsgrp/OpenContent/wiki/Encrypting-a-Password).
+Once you've retrieved the encrypted property value, set it in the properties file between '@{' and '}'
+
+Example: 
+
+If the property you want to encrypt is `password=sensitive` you would encrypt your value `sensitive` and set the password to `password=@{<encrypted_value>}` This pattern allows the decrypter to recognize that the property value is encrypted. Note: What only certain property files are used with this encryption process, these files are defined in the `com.tsgrp.migration.spring.OpenMigratePropertyPlaceholderConfigurer` bean in your project configs
