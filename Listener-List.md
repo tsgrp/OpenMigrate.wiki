@@ -1,6 +1,7 @@
 # Core Listeners
 * **ConvertContentToPDFListener** - Converts the node's content to the PDF format using the ImageAssembler#imagesToPdf and sets the new content, name, extension and mimetype on the node.
 * **DeleteProcessedFile** - Listener that deletes a processed node and can be setup to delete associated children.
+* **EMLParserListener** - Listener that parses an EML (email) file and adds any attachments to the email as child nodes to the main migration node.
 * **HtmlToPdfConverter** - Listener used to convert the content of an HTML file from a given node into a PDF file. This listener will retrieve an HTML file from the node and translate it into its string form, so that we can render the content of the HTML into a PDF readable version of the file. The listener can work on the content of the node, or external content indicated by attribute values on the node.
 ```
 boolean useNodeContentForInput: Injected, OPTIONAL. If turned on, the listener will convert the original HTML found on the node's content. Otherwise, it will evaluate the value of {@link originalHtmlFilePathAttr} to retrieve the content from a file path set on the node.
@@ -9,6 +10,7 @@ boolean useNodeContentForOutput: Injected, OPTIONAL. If turned on, the listener 
 String outputFilePathAttr: Injected, OPTIONAL. If attribute {@link useNodeContentForOutput} is false, this attribute will be used to determine the file location in which to place the converted PDF content. Attribute containing a full file path where the CONVERTED PDF file will be placed.
 ```
 * **LoadXMLMetadata** - Source listener which loads metadata from an XML file based on injected XPath values.
+* **MSGParserListener** - Listener that parses an MSG (email) file and adds any attachments to the email as child nodes to the main migration node. If attachements are MSG, then it converts them to PDF before adding as a child node.
 * **MoveFile** - Listener that moves a node to a new location.
 ```
 MoveFile Injectables
