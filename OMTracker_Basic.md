@@ -44,7 +44,7 @@ After you check out the main OM trunk code, you would be able to see a folder ca
 * Edit the core-tracker-enabled.xml file inside of the <OM_HOME>/config directory
 * Make sure the MigrationTracker bean has the following properties:
     * `sleepMilliseconds` Set to `3000`
-    * `trackerTerminationMethod` Set to `ENTER` (this is what extra command the OMTracker will wait for until the migration finishes)
+    * `trackerTerminationMethod` Set to `ENTER` (this is what extra command the OMTracker will wait for until the migration finishes) (if you prefer to not block the migration thread, you can instead specify SLEEP)
 
 ### om.sh / om.bat
 
