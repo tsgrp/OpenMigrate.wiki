@@ -22,3 +22,4 @@ The following DFC versions are currently available for the build:
 * 7.2
 * 7.3
 * 16.4
+* 16.4.0.20 (OpenJDK patch version)
