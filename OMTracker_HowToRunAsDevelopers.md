@@ -21,9 +21,13 @@ After checking out the code, remember to first run `npm install` to install all 
 
 Run `npm run start` for a dev server. Electron application window will be opened automatically. The app will also automatically reload if you change any of the source files.
 
+Consult the `package.json` file to run the Electron server under specific project/env configurations.
+
 ## How to build the app as a website (war) for Tomcat
 
 Run `npm run build` to build the project. The WAR file (omtracker.war) will be stored in the `dist/` directory.
+
+Consult the `package.json` file to run the Electron server under specific project/env configurations.
 
 ## How to build the app as an EXE (executable file) for Windows users
 
