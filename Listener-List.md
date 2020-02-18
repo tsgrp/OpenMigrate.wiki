@@ -46,6 +46,7 @@ UpdateGlobalMigrationStatListener injectables
 * migrationLog: Injected, REQUIRED, a reference to the migration log.
 * Map<String, String> nodeAttrsToGlobalProps: Injected, REQUIRED, a map of node attribute names to the name of the global prop they should be added to.
 ```
+* **SuggestRListener** - Adds a document to the SuggestR database, and using the information on the node and its primary content, reaches out to SuggestR to retrieve data from the document. All information received from SuggestR will be bound on the node, using the OC names that were part of the initial SuggestR configuration for the given template. This listener expects a primary key to be configured as an attribute name on the node, as well as the primary content to be a pdf.
 
 # DCTM Source
 * **Audit Loader** - If a client wants to preserve the audit trails from Documentum, this adds the audit trail to the node `DctmAuditLoader`
@@ -59,6 +60,7 @@ UpdateGlobalMigrationStatListener injectables
 * **Audit Creator** - If audit trail exist as an attribute on the node, this adds the audit trail to the target node and migrates it in.`AlfrescoAuditCreator`
 * **Redaction Listener** - Listener which utilizes Aspose functionality to redact terms from PDF documents based on the injected lists of terms or document properties. Has a boolean injectable "redactNodeContent" which determines if the redacted document should be saved to the node or to a different url. `RedactionListener`
 * **Link Alfresco Node To Parents** - Listener which will link a newly created Alfresco node with other folders in the Alfresco repository, in case that Alfresco node had multiple parents in the source. This listener will create the folders in the target Alfresco if they don't exist. Has a string injectable "folderType" where you can inject the fully qualified name of the folder type desired for created folders. 
+* **AlfrescoQuerier** - Executes the configured Alfresco CMIS query. Optionally binds query column results to the node.
 
 # FileSystem Source
 
