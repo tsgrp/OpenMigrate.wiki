@@ -48,10 +48,12 @@ UpdateGlobalMigrationStatListener injectables
 ```
 * **SuggestRListener** - Adds a document to the SuggestR database, and using the information on the node and its primary content, reaches out to SuggestR to retrieve data from the document. All information received from SuggestR will be bound on the node, using the OC names that were part of the initial SuggestR configuration for the given template. This listener expects a primary key to be configured as an attribute name on the node, as well as the primary content to be a pdf.
 
-# DCTM Source
-* **Audit Loader** - If a client wants to preserve the audit trails from Documentum, this adds the audit trail to the node `DctmAuditLoader`
+# AWS
+* **NodeContentFileRemoverS3** - Pipeline listener to copy a file into S3 after the migration has finished. This is useful for copying log files or CSV output.
 
-# DCTM Target
+
+# Azure
+* **ContentFileWriterAzure** - Uploads the node's content to Azure.
 
 # AlfrescoCMIS Source
 * **AlfrescoAddRenditionListener** - Queries Alfresco with the node's ID to get it's tsg:rendition and adds a new Migration Node for the rendition.
@@ -62,9 +64,26 @@ UpdateGlobalMigrationStatListener injectables
 * **Link Alfresco Node To Parents** - Listener which will link a newly created Alfresco node with other folders in the Alfresco repository, in case that Alfresco node had multiple parents in the source. This listener will create the folders in the target Alfresco if they don't exist. Has a string injectable "folderType" where you can inject the fully qualified name of the folder type desired for created folders. 
 * **AlfrescoQuerier** - Executes the configured Alfresco CMIS query. Optionally binds query column results to the node.
 
+# DCTM Source
+* **Audit Loader** - If a client wants to preserve the audit trails from Documentum, this adds the audit trail to the node `DctmAuditLoader`
+
+# DCTM Target
+
+# Elasticsearch
+* **NodeWriterElasticsearch** - Writers node properties onto Elasticsearch. Primary key is configurable and content can be indexed as well.
+
+# FileNet
+* **FileNetDirectContentLoader** - Listener extracts and reads content from a FileNet-based location. It can extract single files from a .dat file, or migrate individual pieces of content. Will also stitch multi-page content together into a PDF if it is configured to do so.
+
 # FileSystem Source
 
 # FileSystem Target
+
+# HBase
+* **AddAssociationForDuplicateDocListener** - For HBase delta migrations, this listener is designed to be used in conjunction with the DuplicateNodeFinderSolr (injecting existsInTargetAttrName="om_version_exists_in_target"), and the MigrationTargetHBase with "om_version_exists_in_target" injected into the associationNames list and current_b and latest_b mapped to false in the associationAttrValuesMap. If the version of the ID existing in the target is not equal to the node's (or any association's versions if associationType is injected), then a RESERVED_EXISTS_IN_TARGET association will be created for the document so that the HBase Target has the ability to set this version's current_b and latest_b to false.
+* **HBaseDeleteListener** - Deletes objects from HBase using each node's injected idToDeleteAttr.
+* **UpdateAuditTrailListener** - Overrides the audit trail for a doc existing in HBase using the specified audit trail properties on the node (and the association nodes, if applicable).
+* **UpdateRelationListener** - Updates a relation property (P:rel_hpi_folder_note_ss) for a row in hbase. The updated row represents the parent of the node. The listener gets the existing property and adds the node's objectId to the repeating attribute. If the node has associated nodes the listener also adds the objectId of each associated node to the repeating attribute.
 
 # OpenContent-Rest Target
 * **GetAuditEventListener** - Fetches audits from OpenContent for a document using a REST API endpoint.
@@ -75,20 +94,3 @@ UpdateGlobalMigrationStatListener injectables
 * **QueryForAclObjectsUsingSolr** - A pipeline listener that queries Solr to add two extra properties to the pipeline: a map of ACL objects, and a map of security type conditions. This is an optional listener for migrations into the HBase target.
 * **DuplicateNodeFinderSolr** - Determines whether or not the given node exists in the target by querying Solr using current_b:true, latest_b:true, and an injected attribute. Populates the injected existsInTargetAttrName (defaults to "om_exists_in_target") with the first ID found in Solr.
 * **SolrDeleteListener** - Deletes objects from Solr using each node's injected idToDeleteAttr.
-
-# FileSystem Excel Source
-
-# FileNet
-* **FileNetDirectContentLoader** - Listener extracts and reads content from a FileNet-based location. It can extract single files from a .dat file, or migrate individual pieces of content. Will also stitch multi-page content together into a PDF if it is configured to do so.
-
-# Elasticsearch
-* **NodeWriterElasticsearch** - Writers node properties onto Elasticsearch. Primary key is configurable and content can be indexed as well.
-
-# Azure
-* **ContentFileWriterAzure** - Uploads the node's content to Azure.
-
-# HBase
-* **AddAssociationForDuplicateDocListener** - For HBase delta migrations, this listener is designed to be used in conjunction with the DuplicateNodeFinderSolr (injecting existsInTargetAttrName="om_version_exists_in_target"), and the MigrationTargetHBase with "om_version_exists_in_target" injected into the associationNames list and current_b and latest_b mapped to false in the associationAttrValuesMap. If the version of the ID existing in the target is not equal to the node's (or any association's versions if associationType is injected), then a RESERVED_EXISTS_IN_TARGET association will be created for the document so that the HBase Target has the ability to set this version's current_b and latest_b to false.
-* **HBaseDeleteListener** - Deletes objects from HBase using each node's injected idToDeleteAttr.
-* **UpdateAuditTrailListener** - Overrides the audit trail for a doc existing in HBase using the specified audit trail properties on the node (and the association nodes, if applicable).
-* **UpdateRelationListener** - Updates a relation property (P:rel_hpi_folder_note_ss) for a row in hbase. The updated row represents the parent of the node. The listener gets the existing property and adds the node's objectId to the repeating attribute. If the node has associated nodes the listener also adds the objectId of each associated node to the repeating attribute.
