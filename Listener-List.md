@@ -49,7 +49,7 @@ UpdateGlobalMigrationStatListener injectables
 * **SuggestRListener** - Adds a document to the SuggestR database, and using the information on the node and its primary content, reaches out to SuggestR to retrieve data from the document. All information received from SuggestR will be bound on the node, using the OC names that were part of the initial SuggestR configuration for the given template. This listener expects a primary key to be configured as an attribute name on the node, as well as the primary content to be a pdf.
 
 # AWS
-* **NodeContentFileRemoverS3** - Pipeline listener to copy a file into S3 after the migration has finished. This is useful for copying log files or CSV output.
+* **CopyFileS3PipelineListener** - Pipeline listener to copy a file into S3 after the migration has finished. This is useful for copying log files or CSV output.
 
 
 # Azure
