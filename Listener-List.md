@@ -96,3 +96,7 @@ UpdateGlobalMigrationStatListener injectables
 * **DuplicateNodeFinderSolr** - Determines whether or not the given node exists in the target by querying Solr using current_b:true, latest_b:true, and an injected attribute. Populates the injected existsInTargetAttrName (defaults to "om_exists_in_target") with the first ID found in Solr.
 * **SolrDeleteListener** - Deletes objects from Solr using each node's injected idToDeleteAttr.
 * **TargetSolrListener** - Used to index attributes for each node in Solr. Note that this Listener does not commit to Solr. The pipeline listener `commitToSolr` will perform the commit in batches as the migration runs. Both listeners are necessary in order to see the results of your migration in Solr. 
+* **DuplicateNodeFinderSolr** -  Determines whether or not the given node exists in the target by querying Solr using current_b:true, latest_b:true, and an injected attribute.
+
+# Pipeline Listeners
+* **CommitToSolr** - Works in conjunction to the `TargetSolrListener`. This listener makes the actual commits to Solr in waves including multiple nodes each time as this is an expensive process to do for each node.
