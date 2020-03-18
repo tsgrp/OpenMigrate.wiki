@@ -38,7 +38,7 @@ SplitPDFListener Injectables
 * String splitChildType: Injected, OPTIONAL. Specified content type to be set on the newly created split PDF (if creating a child node).
 * String splitPdfAssociationName: Injected, OPTIONAL. The name of the association the primary PDF and the child split PDF share (if creating a child node).
 ```
-* **TikaMimeTypeGenerator** - This is a listener that looks at a filepath and figures out the mimetype of the document using Tika. It sets this mimetype on the node.
+* **TikaMimeTypeGeneratorListener** - This is a listener that looks at a filepath and figures out the mimetype of the document using Tika. It sets this mimetype on the node.
 * **TranslateAttrListener** - This is the rosetta listener you need to configure. This helps you map a particular value to a corresponding value defined in a Rosetta. 
 * **UpdateGlobalMigrationStatListener** - Listener that updates any additional global migration statistics stored on the Migration Log - allows you to track running totals across an entire migration.
 ```
@@ -46,11 +46,9 @@ UpdateGlobalMigrationStatListener injectables
 * migrationLog: Injected, REQUIRED, a reference to the migration log.
 * Map<String, String> nodeAttrsToGlobalProps: Injected, REQUIRED, a map of node attribute names to the name of the global prop they should be added to.
 ```
-* **SuggestRListener** - Adds a document to the SuggestR database, and using the information on the node and its primary content, reaches out to SuggestR to retrieve data from the document. All information received from SuggestR will be bound on the node, using the OC names that were part of the initial SuggestR configuration for the given template. This listener expects a primary key to be configured as an attribute name on the node, as well as the primary content to be a pdf.
 
 # AWS
 * **CopyFileS3PipelineListener** - Pipeline listener to copy a file into S3 after the migration has finished. This is useful for copying log files or CSV output.
-
 
 # Azure
 * **ContentFileWriterAzureListener** - Uploads the node's content to Azure.
@@ -69,10 +67,6 @@ UpdateGlobalMigrationStatListener injectables
 
 # FileNet
 * **FileNetDirectContentLoaderListener** - Listener extracts and reads content from a FileNet-based location. It can extract single files from a .dat file, or migrate individual pieces of content. Will also stitch multi-page content together into a PDF if it is configured to do so.
-
-# FileSystem Source
-
-# FileSystem Target
 
 # HBase
 * **AddAssociationForDuplicateDocListener** - For HBase delta migrations, this listener is designed to be used in conjunction with the DuplicateNodeFinderSolrListener (injecting existsInTargetAttrName="om_version_exists_in_target"), and the MigrationTargetHBase with "om_version_exists_in_target" injected into the associationNames list and current_b and latest_b mapped to false in the associationAttrValuesMap. If the version of the ID existing in the target is not equal to the node's (or any association's versions if associationType is injected), then a RESERVED_EXISTS_IN_TARGET association will be created for the document so that the HBase Target has the ability to set this version's current_b and latest_b to false.
