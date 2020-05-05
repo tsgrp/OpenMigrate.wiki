@@ -49,6 +49,9 @@ UpdateGlobalMigrationStatListener injectables
 
 # AWS
 * **CopyFileS3PipelineListener** - Pipeline listener to copy a file into S3 after the migration has finished. This is useful for copying log files or CSV output.
+* **S3CopyContentListener** - Copies content from one bucket to another.
+* **NodeContentFileReaderS3Listener** - Reads content from a bucket and saves the content & info on the node.
+* **NodeContentFileWriterS3Listener** - Writes a node's content to the given bucket in AWS.
 
 # Azure
 * **ContentFileWriterAzureListener** - Uploads the node's content to Azure.
