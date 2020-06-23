@@ -18,5 +18,5 @@ Here's an example of attributes using transformers during the mapping of a migra
 
 ~~Below is a list of all transformers, including an explanation of the transformation, a list of parameters and the expected output.~~
 
-Please see the [OpenContent Javadoc](https://www.tsgrp.com/OpenSource/javadocs/openmigrate/index.html?com/tsgrp/migration/transformation/package-summary.html) for a list of available Transformers.
+Please see the [OpenMigrate Javadoc](https://www.tsgrp.com/OpenSource/javadocs/openmigrate/index.html?com/tsgrp/migration/transformation/package-summary.html) for a list of available Transformers.
 
