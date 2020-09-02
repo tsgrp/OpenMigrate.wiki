@@ -21,7 +21,11 @@ dynamic object model
 
 # OM Alfresco Amp
 ## CreateNodeWithCustomNodeRefWebscript
-* to do
+* If we throw a WebScriptException from a webscript then we cant parse the error message from the response in OM. Rather than throwing this error, it is best to use logger.error in the script and then add the error message to the model. That way OM can get the error message from the web script and log it out in the OM logs so that you dont need to look in the alfresco logs to see why a webscript failed. 
+* If a node already exists with the passed in id we need to error right away to prevent the webscript from retrying until it times out. 
+* Added the ability to add aspects during the creation process and to disable some/all behaviors while creating the node so that behaviors that modify prop values didn't run during creation
+* We also ran into issues with the createcustomnoderef webscript documentProperties map. Props with values that contained commas were throwing off the process of parsing the map from a string param in the webscript. We ended up encoding the values within the map before we send it so that when we split the map on commas in the webscript, our encoded commas remain. Then we added a url decode in the webscript to decode the values after they have been parsed into pairs. 
+
 ## CheckOutWebscript
 * Can be utilized to make certain updates for the next version that require Alfresco
 ** Object type specialization
@@ -30,8 +34,7 @@ dynamic object model
 ## CheckInWebscript
 *to do
 ## Disabling behaviors
-* to do
-
+* Disabled behaviors as well as the subclasses of those behaviors. We found that if you don't run disable behaviors with disableSubclasses set to true the behavior often times would not actually get disabled. So we hard coded this to true. 
 # Dynamic Object Model
 ## Use Case
 * A client prefers dynamic object model parsing over configuration of typeProperties/aspectProperties/aspectConditions in the project xml.
