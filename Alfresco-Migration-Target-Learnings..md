@@ -11,7 +11,11 @@ dynamic object model
 * TO DO: section on querying for old versions?
 
 ## Two Version Stores
-* TO DO: Section on the differences between version/version2Store and workspace/Version2Store; migration source propsToSetUsingAlfrescoApiMap
+* Alfresco stores nodes in two version stores the version/version2Store and the workspace/Version2Store
+* Different values for properties such as modified date can appear in the different version stores.
+* Alfresco stores "frozen" values for some properties that represent the true value of that property for the given version
+* CMIS grabs the node out of the version store that does not hold the frozen values so in this case it is important to leverage the alfresco APIs to grab the correct value
+* A method was added to the MigrationSourceAlfrescoCMIS called setVersionSpecificPropsOnNodeUsingAlfrescoApi. This method uses the alfresco APIs to grab the correct "frozen" value
 
 ## "Snapshot" on Creation
 * No object type/aspect/property updates applied to an Alfresco document after its original creation actually matter once a newer version is created
@@ -32,7 +36,8 @@ dynamic object model
 ** Adding/updating non-cmis properties
 * Another benefit of using this webscript is it allows certain behaviors to be disabled if necessary (add example use case here)
 ## CheckInWebscript
-*to do
+* The webscript gives us the ability to disable certain behaviors if necessary.
+* Determine major/minor version
 ## Disabling behaviors
 * Disabled behaviors as well as the subclasses of those behaviors. We found that if you don't run disable behaviors with disableSubclasses set to true the behavior often times would not actually get disabled. So we hard coded this to true. 
 # Dynamic Object Model
