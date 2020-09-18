@@ -1,18 +1,14 @@
-# TO DO
-
-Versioning, Webscripts and Behaviour suppression
-dynamic object model
+Versioning, Webscripts, Behaviour Suppression and Dynamic Object Model Descriptions
 
 
 # Alfresco Version Findings
 ## Noderef updates
 * The object id on a document is maintained every time a doc is versioned, but only the most recent version has the ID
 * Ex: workspace://SpacesStore/12345abcde;1.0 gets checked out and versioned. The new version becomes workspace://SpacesStore/12345abcde;2.0 and version 1 becomes version://version2Store/09876zxmcb
-* TO DO: section on querying for old versions?
 
 ## Two Version Stores
-* Alfresco stores nodes in two version stores the version/version2Store and the workspace/Version2Store
-* Different values for properties such as modified date can appear in the different version stores.
+* Alfresco stores nodes in two version stores the version/version2Store and the workspace/version2Store
+* Different values for properties such as modified date can appear in the different version stores
 * Alfresco stores "frozen" values for some properties that represent the true value of that property for the given version
 * CMIS grabs the node out of the version store that does not hold the frozen values so in this case it is important to leverage the alfresco APIs to grab the correct value
 * A method was added to the MigrationSourceAlfrescoCMIS called setVersionSpecificPropsOnNodeUsingAlfrescoApi. This method uses the alfresco APIs to grab the correct "frozen" value
@@ -32,11 +28,11 @@ dynamic object model
 
 ## CheckOutWebscript
 * Can be utilized to make certain updates for the next version that require Alfresco
-** Object type specialization
-** Adding/updating non-cmis properties
-* Another benefit of using this webscript is it allows certain behaviors to be disabled if necessary (add example use case here)
+* Object type specialization
+* Adding/updating non-cmis properties
+* Another benefit of using this webscript is it allows certain behaviors to be disabled if necessary
 ## CheckInWebscript
-* The webscript gives us the ability to disable certain behaviors if necessary.
+* The webscript gives us the ability to disable certain behaviors if necessary
 * Determine major/minor version
 ## Disabling behaviors
 * Disabled behaviors as well as the subclasses of those behaviors. We found that if you don't run disable behaviors with disableSubclasses set to true the behavior often times would not actually get disabled. So we hard coded this to true. 
