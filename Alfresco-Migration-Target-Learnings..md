@@ -8,9 +8,10 @@ Versioning, Webscripts, Behaviour Suppression and Dynamic Object Model Descripti
 
 ## Two Version Stores
 * Alfresco stores nodes in two version stores the version/version2Store and the workspace/version2Store
+* CMIS pulls from the version/version2Store, Alfresco stores frozen values in the workspace/version2Store
 * Different values for properties such as modified date can appear in the different version stores
-* Alfresco stores "frozen" values for some properties that represent the true value of that property for the given version
-* CMIS grabs the node out of the version store that does not hold the frozen values so in this case it is important to leverage the alfresco APIs to grab the correct value
+* Alfresco stores "frozen" values for some properties that represent the true value of that property for the given version. These frozen values are stored in the workspace/version2Store
+* CMIS grabs the node out of the version store that does not hold the frozen values (version/version2Store) so in this case it is important to leverage the alfresco APIs to grab the correct value
 * A method was added to the MigrationSourceAlfrescoCMIS called setVersionSpecificPropsOnNodeUsingAlfrescoApi. This method uses the alfresco APIs to grab the correct "frozen" value
 
 ## "Snapshot" on Creation
