@@ -8,6 +8,7 @@ This document are some of the tricks and tips tried to monitor and increase perf
 * Garbage collection. This was added to a client project (might need to be tweaked)
 `-XX:+UseParNewGC -XX:+CMSConcurrentMTEnabled -XX:+UseConcMarkSweepGC -XX:MetaspaceSize=256M -XX:+ScavengeBeforeFullGC -XX:+CMSScavengeBeforeRemark -XX:+PrintGCTimeStamps -Xloggc:<folder-path>/gc-metadata.log -XX:+PrintGCDetails -XX:CMSInitiatingOccupancyFraction=65 -XX:+UseCMSInitiatingOccupancyOnly -XX:CMSWaitDuration=300000 -XX:+CMSClassUnloadingEnabled`
 * Reduce logging -  make OM_QUIET=true in your setenv and/or THRESH.STDOUT=ERROR in log4j-om.properties.
+* For JDBC Connections make sure you are not using the singleDataNodeConnection and instead using the apache DBCP2 and fine tune your connection pool based on availability.
 # Alfresco
 * Prevent setting the versionable aspect on node: (if you don't need versions)
 Set an attr on the node with value `NONE` and then pass that attribute as the `versionTypeAttr` in MigrationTargetAlfrescoCMIS bean. 
