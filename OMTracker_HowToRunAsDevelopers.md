@@ -17,6 +17,21 @@ Above command does not just install angular itself, it also install all other An
 
 After checking out the code, remember to first run `npm install` to install all the dependencies before doing anything.
 
+## Enabling authentication
+
+The tracker uses OpenContent to authenticate the user; therefore, be sure to deploy OpenContent. There are a couple steps to enable authentication.
+
+- Add a key value pair of `AUTH_ENABLED: true` to your overlay file at the path `/projects/{COMP_NAME}/overlay/{COMP_NAME}/{COMP_NAME}.ts`. This enables routing to the login page on the frontend.
+- We must also enable proper authentication validation on the backend. If you have not done so already, in `/projects/{COMP_NAME}/overlay/{COMP_NAME}/ext-properties`, create a file called `omservice-overrides.properties`. You may override any of the values in `omservice-defaults.properties` here. Place this file in your `{TOMCAT_HOME}/shared/classes` folder. Below is an example of how to enable authentication for those in the admin group only:
+
+```
+auth.enabled=true
+auth.adminOnly=true
+```
+
+For an example of an overlay file and override file enabling authentication, look at `/projects/rkarim-P53-0820`.
+
+
 ## How to run the app for local development
 
 Run `npm run start` for a dev server. Electron application window will be opened automatically. The app will also automatically reload if you change any of the source files.
