@@ -16,6 +16,7 @@ After you download the zip file, please put it into the folder that you would li
 
 ## App Basics
 
+If authentication is enabled for the application, the first section is **Login**.  This section displays a login form for the end user to enter credentials into.
 The main page/section is **Dashboard**, it displays the current OM migration process and some others useful information via different widgets.
 The 2nd one is **Memory Usage**, it shows the migration memory usage and its history over time.
 The 3rd one is **Database**, it shows log messages in a table from database.
