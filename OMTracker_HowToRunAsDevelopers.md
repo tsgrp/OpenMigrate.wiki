@@ -64,6 +64,48 @@ P.S. Please keep in mind that pre build files might not include the latest code.
 
 Add this environment variable: OM_TRACKER_REMOTE_ENABLED=true and then you should be able run the OM Tracker EXE from a different machine than where OM is running and connect remotely.
 
+# OM Tracker - Standalone Mode
+
+Running the OpenMigrate tracker in standalone mode means that ALL components required to run OpenMigrate and the tracker are packaged together in a single ZIP distribution. Note that standalone mode is currently only supported for 64-bit Windows. This distribution includes the following:
+* JRE
+* Jetty Server
+* Tracker services WAR file (om-tracker.war)
+* OpenMigrate binaries (OM_HOME)
+* Pre-build OpenMigrate configurations for pre-built migrations (OM_CONFIG)
+* OM Tracker Executable
+
+## How to package the OM Tracker for standalone mode deployment
+
+Building OM Tracker for standalone deployment is a multi-step process, but no files/folders should have to be moved manually.
+
+1. Build OpenMigrate distributable (om.zip) and deploy `om-tracker\install` location
+   * Open a command prompt to `OpenMigrate\code\projects\tsg\tracker-standalone`
+   * Ensure that Gradle and the JDK are on your classpath. You may need to create and run a `setenv.bat` to configure your environment
+   * Execute the command `gradle clean trackerDeploy`
+   * The gradle process will build OpenMigrate and package `OM_HOME` and `OM_CONFIG` into `om.zip` and copy to the Tracker build location `OpenMigrate\om-tracker\install`. If your Tracker code is in a different location, the path can be overridden in gradle.properties using property name `trackerPath`.
+
+2. Build OM Tracker in standalone mode
+   * Ensure that all environment setup prerequisites listed above have been performed (node, npm, angular, etc.) 
+   * Ensure that Gradle and the JDK are on your classpath. You may need to create and run a `setenv.bat` to configure your environment
+   * Open a command prompt to `OpenMigrate\om-tracker`
+   * Execute the command `npm run build:standalone`
+   * Note that Gradle is run as a sub-process to build om-tracker.war. The WAR will be built and copied to `OpenMigrate\om-tracker\war`
+
+3. Build the OM Tracker standalone distributable
+   * If you have run the app for local development, you will need to clean up some folders to avoid including unnecessary files in the distributable package. Prior to building, delete these folders if they exist:
+     * `OpenMigrate\om-tracker\jre`
+     * `OpenMigrate\om-tracker\jetty`
+     * `OpenMigrate\om-tracker\OM_CONFIG`
+     * `OpenMigrate\om-tracker\OM_HOME`
+   * Open a command prompt to `OpenMigrate\om-tracker`
+   * Execute the command `npm run build:standalone`
+   * The Windows distributable will be written to `OpenMigrate\om-tracker\packages\omtracker-<version>-win32-x64`. It's recommended to ZIP this folder for distribution.
+
+## How to run the OM Tracker app for local development in standalone mode
+
+   * Open a command prompt to `OpenMigrate\om-tracker`
+   * Run `npm run start:standalone` for a local DEV server. The Electron application window will be opened automatically. The app will also automatically reload if you change any of the source files.
+
 # Application Development
 
 ## Code scaffolding (AngularCLI blueprint)
