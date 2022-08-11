@@ -98,7 +98,7 @@ Building OM Tracker for standalone deployment is a multi-step process, but no fi
      * `OpenMigrate\om-tracker\OM_CONFIG`
      * `OpenMigrate\om-tracker\OM_HOME`
    * Open a command prompt to `OpenMigrate\om-tracker`
-   * Execute the command `npm run build:standalone`
+   * Execute the command `npm run package:win`
    * The Windows distributable will be written to `OpenMigrate\om-tracker\packages\omtracker-<version>-win32-x64`. It's recommended to ZIP this folder for distribution.
 
 ## How to run the OM Tracker app for local development in standalone mode
